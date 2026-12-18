@@ -3,7 +3,7 @@
 set -e
 apt-get update -qq || true
 apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-rus tesseract-ocr-ukr fonts-montserrat fonts-roboto fonts-inter fonts-noto-color-emoji >/dev/null || true
-pip install -q panns-inference librosa openai-whisper pytesseract "opencv-python-headless<5" pyyaml omegaconf edge-tts
+pip install -q panns-inference librosa openai-whisper pytesseract "opencv-python-headless<5" pyyaml omegaconf edge-tts praat-parselmouth
 SRC="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p /opt/av-tools ~/.claude && cp "$SRC"/*.py /opt/av-tools/ && chmod +x /opt/av-tools/*.py
 python3 - "$SRC/CLAUDE.md" <<'PY'

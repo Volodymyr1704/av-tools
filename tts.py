@@ -9,9 +9,9 @@ import argparse, asyncio, json, os, subprocess, sys, tempfile
 VOICES = {"dmitry": "ru-RU-DmitryNeural", "svetlana": "ru-RU-SvetlanaNeural", "ostap": "uk-UA-OstapNeural", "polina": "uk-UA-PolinaNeural",
           "guy": "en-US-GuyNeural", "jenny": "en-US-JennyNeural", "andrew": "en-US-AndrewMultilingualNeural", "ava": "en-US-AvaMultilingualNeural"}
 SILERO = {"ru": ("ru", "v4_ru", ["aidar", "baya", "kseniya", "xenia", "eugene"]), "uk": ("ua", "v4_ua", ["mykyta"])}
-p = argparse.ArgumentParser(); p.add_argument("text", nargs="?"); p.add_argument("o", nargs="?"); p.add_argument("--voice", default="dmitry")
+p = argparse.ArgumentParser(); p.add_argument("text", nargs="?"); p.add_argument("o", nargs="?"); p.add_argument("--voice", default="aidar")
 p.add_argument("--rate", default="+0%"); p.add_argument("--pitch", default="+0Hz"); p.add_argument("--engine", default="auto", choices=["auto","edge","silero"])
-p.add_argument("--list", nargs="?", const="ru"); p.add_argument("--tempo", default="fast", help="silero: x-slow|slow|medium|fast|x-fast"); p.add_argument("--tone", default="medium", help="silero: x-low|low|medium|high|x-high"); p.add_argument("--lufs", type=float, default=-16)
+p.add_argument("--list", nargs="?", const="ru"); p.add_argument("--tempo", default="medium", help="silero: x-slow|slow|medium|fast|x-fast"); p.add_argument("--tone", default="medium", help="silero: x-low|low|medium|high|x-high"); p.add_argument("--lufs", type=float, default=-16)
 a = p.parse_args()
 if a.list:
     import edge_tts
@@ -58,7 +58,7 @@ def silero():
     path = os.path.expanduser(f"~/.cache/silero/{model_id}.pt"); os.makedirs(os.path.dirname(path), exist_ok=True)
     if not os.path.exists(path): torch.hub.download_url_to_file(f"https://models.silero.ai/models/tts/{code}/{model_id}.pt", path)
     m = torch.package.PackageImporter(path).load_pickle("tts_models", "model")
-    speaker = {"dmitry": "eugene", "svetlana": "xenia", "ostap": "mykyta", "polina": "mykyta"}.get(a.voice, a.voice if a.voice in spk else spk[0])
+    speaker = {"dmitry": "aidar", "svetlana": "xenia", "ostap": "mykyta", "polina": "mykyta"}.get(a.voice, a.voice if a.voice in spk else spk[0])
     import numpy as np, wave
     chunks = [t for t in text.replace("\n\n", "\n<pause>\n").split("\n") if t.strip()]
     out = []
@@ -71,15 +71,17 @@ def silero():
     au = np.concatenate(out); w = wave.open(raw + ".wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
     w.writeframes((np.clip(au, -1, 1) * 32767).astype("<i2").tobytes()); w.close(); return raw + ".wav"
 src = None
-for eng in (["edge", "silero"] if a.engine == "auto" else [a.engine]):
+for eng in (["silero", "edge"] if a.engine == "auto" else [a.engine]):
     try: src = (edge if eng == "edge" else silero)(); used = eng; break
     except Exception as e:
         if a.engine != "auto": raise
         print(f"[{eng} недоступен: {str(e)[:120]} — пробую дальше]", file=sys.stderr)
 if not src: raise SystemExit("озвучка не удалась")
 # мастеринг голоса: срез низа, лёгкая компрессия, присутствие, громкость
-af = (f"highpass=f=75,lowpass=f=11000,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=4500:t=q:w=1.5:g=-3,equalizer=f=8000:t=q:w=2:g=-3,"
-      f"loudnorm=I={a.lufs}:TP=-1.5:LRA=9,aresample=48000")  # мягкая обработка: убирает «хрип» Silero
+# «рассказчик»: подобрано по замерам Praat (HNR↑, shimmer↓) — тёплый низ, без резкости и шипящих
+af = ("highpass=f=70,afftdn=nr=8:nf=-45,lowpass=f=9500,equalizer=f=140:t=q:w=0.8:g=2.5,equalizer=f=320:t=q:w=1.2:g=-1.5,"
+      "equalizer=f=2800:t=q:w=1.2:g=1,equalizer=f=5500:t=q:w=1.5:g=-3.5,deesser=i=0.4:f=0.5,acompressor=threshold=-22dB:ratio=1.8:attack=15:release=200:knee=6,"
+      f"loudnorm=I={a.lufs}:TP=-1.5:LRA=9,aresample=48000")
 subprocess.run(["ffmpeg","-v","error","-y","-i",src,"-af",af,"-ac","2","-c:a","pcm_s24le",a.o], check=True)
 if words: json.dump({"words": words}, open(os.path.splitext(a.o)[0] + ".words.json", "w"), ensure_ascii=False, indent=1)
 d = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",a.o]))
