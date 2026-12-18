@@ -1,4 +1,9 @@
-"""Озвучка текста (закадровый голос). Движки: edge (нейроголоса Microsoft, лучшее качество) и silero (офлайн).
+"""Озвучка текста (закадровый голос). Движки: omni (OmniVoice — живой голос, клон, дизайн голоса), silero (быстрый, офлайн), edge.
+Голоса omni: narrator (★ по умолчанию, самый чистый, 128 Гц), narrator2 (живее), deep (низкий, 105 Гц), lively (энергичный)
+  --clone ref.wav [--ref-text "..."]  — клон любого голоса по записи 3-10 с (ТОЛЬКО с согласия владельца голоса!)
+  --design "male, middle-aged, very low pitch" — новый голос по описанию (gender/age/pitch, англ.)
+  --save-voice name — сохранить клон/дизайн как голос в voices/name.pt
+Скорость omni на CPU: ~5 с генерации на 1 с речи (--fast: вдвое быстрее, чуть хуже).
 tts.py "Текст" out.wav [--voice dmitry|svetlana|ostap|polina|guy|jenny|...] [--rate +10%] [--pitch +0Hz] [--engine edge|silero]
 tts.py script.txt out.wav ...        (текст из файла; пустая строка = пауза)
 tts.py --list [ru|uk|en]             (все голоса edge)
@@ -9,8 +14,10 @@ import argparse, asyncio, json, os, subprocess, sys, tempfile
 VOICES = {"dmitry": "ru-RU-DmitryNeural", "svetlana": "ru-RU-SvetlanaNeural", "ostap": "uk-UA-OstapNeural", "polina": "uk-UA-PolinaNeural",
           "guy": "en-US-GuyNeural", "jenny": "en-US-JennyNeural", "andrew": "en-US-AndrewMultilingualNeural", "ava": "en-US-AvaMultilingualNeural"}
 SILERO = {"ru": ("ru", "v4_ru", ["aidar", "baya", "kseniya", "xenia", "eugene"]), "uk": ("ua", "v4_ua", ["mykyta"])}
-p = argparse.ArgumentParser(); p.add_argument("text", nargs="?"); p.add_argument("o", nargs="?"); p.add_argument("--voice", default="aidar")
-p.add_argument("--rate", default="+0%"); p.add_argument("--pitch", default="+0Hz"); p.add_argument("--engine", default="auto", choices=["auto","edge","silero"])
+p = argparse.ArgumentParser(); p.add_argument("text", nargs="?"); p.add_argument("o", nargs="?"); p.add_argument("--voice", default="narrator")
+p.add_argument("--clone"); p.add_argument("--ref-text"); p.add_argument("--design"); p.add_argument("--save-voice"); p.add_argument("--fast", action="store_true")
+p.add_argument("--speed", type=float, default=1.0, help="omni: скорость речи")
+p.add_argument("--rate", default="+0%"); p.add_argument("--pitch", default="+0Hz"); p.add_argument("--engine", default="auto", choices=["auto","omni","silero","edge"])
 p.add_argument("--list", nargs="?", const="ru"); p.add_argument("--tempo", default="medium", help="silero: x-slow|slow|medium|fast|x-fast"); p.add_argument("--tone", default="medium", help="silero: x-low|low|medium|high|x-high"); p.add_argument("--lufs", type=float, default=-16)
 a = p.parse_args()
 if a.list:
@@ -70,18 +77,54 @@ def silero():
             out.append(np.zeros(int(48000 * 0.18), np.float32))  # дыхание между фразами
     au = np.concatenate(out); w = wave.open(raw + ".wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
     w.writeframes((np.clip(au, -1, 1) * 32767).astype("<i2").tobytes()); w.close(); return raw + ".wav"
+VDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voices")
+def omni():
+    os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+    import torch, numpy as np, soundfile as sf, re
+    from omnivoice import OmniVoice, VoiceClonePrompt
+    m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
+    kw = {}
+    if a.clone: kw["voice_clone_prompt"] = m.create_voice_clone_prompt(ref_audio=a.clone, ref_text=a.ref_text)
+    elif a.design: kw["instruct"] = a.design
+    else:
+        vp = a.voice if os.path.isfile(a.voice) else os.path.join(VDIR, f"{a.voice}.pt")
+        if not os.path.exists(vp): raise RuntimeError(f"нет голоса {a.voice} (есть: {', '.join(f[:-3] for f in os.listdir(VDIR))})")
+        kw["voice_clone_prompt"] = VoiceClonePrompt.load(vp)
+    # длинный текст — по абзацам/предложениям (стабильнее), с паузами
+    paras = [p_ for p_ in re.split(r"\n\s*\n", text) if p_.strip()]
+    out = []
+    for pi, para in enumerate(paras):
+        sents = re.split(r"(?<=[.!?…])\s+", para.strip()); chunk = ""
+        chunks = []
+        for s_ in sents:
+            if len(chunk) + len(s_) > 260 and chunk: chunks.append(chunk); chunk = s_
+            else: chunk = (chunk + " " + s_).strip()
+        if chunk: chunks.append(chunk)
+        for c in chunks:
+            if a.design and not a.clone and "voice_clone_prompt" not in kw: torch.manual_seed(1234)
+            au = m.generate(text=c, num_step=16 if a.fast else 32, speed=a.speed, **kw)[0]
+            out.append(au); out.append(np.zeros(int(24000 * 0.15), np.float32))
+            if a.design and a.save_voice and "voice_clone_prompt" not in kw:  # закрепить спроектированный голос по первому куску
+                sf.write(f"{tmp}/ref.wav", au, 24000); kw = {"voice_clone_prompt": m.create_voice_clone_prompt(ref_audio=f"{tmp}/ref.wav", ref_text=c)}
+        if pi < len(paras) - 1: out.append(np.zeros(int(24000 * 0.45), np.float32))
+    if a.save_voice and "voice_clone_prompt" in kw:
+        os.makedirs(VDIR, exist_ok=True); kw["voice_clone_prompt"].save(os.path.join(VDIR, f"{a.save_voice}.pt")); print("голос сохранён:", a.save_voice)
+    sf.write(raw + ".wav", np.concatenate(out), 24000); return raw + ".wav"
 src = None
-for eng in (["silero", "edge"] if a.engine == "auto" else [a.engine]):
-    try: src = (edge if eng == "edge" else silero)(); used = eng; break
+order = ["omni", "silero", "edge"]
+if a.voice in ("aidar","baya","kseniya","xenia","eugene","mykyta") and not (a.clone or a.design): order = ["silero"]
+for eng in (order if a.engine == "auto" else [a.engine]):
+    try: src = {"edge": edge, "silero": silero, "omni": omni}[eng](); used = eng; break
     except Exception as e:
         if a.engine != "auto": raise
         print(f"[{eng} недоступен: {str(e)[:120]} — пробую дальше]", file=sys.stderr)
 if not src: raise SystemExit("озвучка не удалась")
 # мастеринг голоса: срез низа, лёгкая компрессия, присутствие, громкость
-# «рассказчик»: подобрано по замерам Praat (HNR↑, shimmer↓) — тёплый низ, без резкости и шипящих
+# omni и так чистый: лёгкая обработка; silero — «рассказчик»: подобрано по замерам Praat (HNR↑, shimmer↓) — тёплый низ, без резкости и шипящих
 af = ("highpass=f=70,afftdn=nr=8:nf=-45,lowpass=f=9500,equalizer=f=140:t=q:w=0.8:g=2.5,equalizer=f=320:t=q:w=1.2:g=-1.5,"
       "equalizer=f=2800:t=q:w=1.2:g=1,equalizer=f=5500:t=q:w=1.5:g=-3.5,deesser=i=0.4:f=0.5,acompressor=threshold=-22dB:ratio=1.8:attack=15:release=200:knee=6,"
       f"loudnorm=I={a.lufs}:TP=-1.5:LRA=9,aresample=48000")
+if used == "omni": af = f"highpass=f=60,deesser=i=0.3:f=0.5,equalizer=f=150:t=q:w=0.8:g=1,loudnorm=I={a.lufs}:TP=-1.5:LRA=9,aresample=48000"
 subprocess.run(["ffmpeg","-v","error","-y","-i",src,"-af",af,"-ac","2","-c:a","pcm_s24le",a.o], check=True)
 if words: json.dump({"words": words}, open(os.path.splitext(a.o)[0] + ".words.json", "w"), ensure_ascii=False, indent=1)
 d = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",a.o]))

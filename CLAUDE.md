@@ -10,7 +10,7 @@
 - ocr.py video — текст в кадре; cues.py video — где просится звук (смены сцен)
 
 ## Монтаж
-- tts.py "текст" vo.wav --voice aidar (лучший мужской по замерам; eugene хрипит, не брать)|xenia|baya — ОЗВУЧКА (Silero офлайн; edge не работает через прокси: WebSocket). В assemble: "voice":[{"src":"vo.wav","at":0.3}] — музыка уходит под голос, субтитры строятся по озвучке
+- tts.py "текст" vo.wav — ОЗВУЧКА. По умолчанию OmniVoice, голос narrator (★ чистый мужской рассказчик, выбран по замерам). Другие: narrator2, deep, lively; --design "male, ..."; --clone ref.wav (только с согласия!); --engine silero --voice aidar — быстро. CPU: ~5 с на 1 с речи. В assemble: "voice":[{"src":"vo.wav","at":0.3}]
 - motion.py scene.html out.mp4 [--dur 8] [--alpha] — моушн-графика С НУЛЯ из HTML/CSS-анимации (титры, карточки, интерфейсы, инфографика)
 - assemble.py edit.json out.mp4 [--preview] — сборка по монтажному листу (формат в `-h`): клипы, переходы xfade,
   фото с Ken Burns, титры, логотип, музыка с ducking под голос, SFX, субтитры, грейд, финальная громкость
