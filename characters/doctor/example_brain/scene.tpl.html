@@ -1,0 +1,173 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07050d;font-family:Montserrat,Inter,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;transform-origin:540px 900px}
+.L{position:absolute;inset:0}
+.sc{position:absolute;inset:0;opacity:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1}
+.tag{display:inline-block;font-weight:900;font-size:40px;letter-spacing:2px;padding:8px 22px;border-radius:12px;background:#ff2e4d;color:#fff}
+.glitch{text-shadow:6px 0 #ff2e4d,-6px 0 #23e5ff}
+.card{position:absolute;border-radius:26px;padding:26px 30px;background:#120c22ee;border:4px solid #3c2a6a}
+.stamp{position:absolute;border:8px solid #ff2e4d;color:#ff2e4d;font-weight:900;padding:6px 26px;border-radius:16px;background:#0008}
+#flash,#black,#vig,#grainL{position:absolute;inset:0;pointer-events:none}
+#flash{background:#fff;opacity:0}#black{background:#000;opacity:0}
+#vig{background:radial-gradient(ellipse at 50% 45%,transparent 45%,#000c 100%)}
+#prog{position:absolute;left:0;bottom:0;height:12px;background:linear-gradient(90deg,#7dffb2,#ff2e4d);width:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="glowF"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glowS"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="grain"><feTurbulence id="gturb" type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/><feColorMatrix type="saturate" values="0"/></filter>
+ <linearGradient id="blade" x1="0" x2="1"><stop offset="0" stop-color="#8d99ad"/><stop offset=".5" stop-color="#e8eef8"/><stop offset="1" stop-color="#6b768a"/></linearGradient>
+</defs></svg>
+<div id="stage">
+<!-- S0: монитор + вспышка мозга -->
+<div class="sc" id="s0"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#0b2a2a,#020808 75%)"></div>
+ <div class="t" style="top:200px"><div id="s0t" class="glitch" style="font-size:100px;line-height:1.02">МОЗГ В МОМЕНТ<br><span style="color:#ff2e4d">СМЕРТИ</span></div></div>
+ <div class="card" style="left:60px;top:470px;width:960px;height:330px;border-color:#2fd47a;background:#021208ee;padding:0;overflow:hidden">
+  <svg width="960" height="330" viewBox="0 0 960 330"><path id="ecg" d="" fill="none" stroke="#7dffb2" stroke-width="6" filter="url(#glowS)" stroke-linejoin="round"/>
+   <text x="24" y="50" font-size="30" font-weight="800" fill="#7dffb2" font-family="Montserrat">ПУЛЬС</text>
+   <text id="bpm" x="936" y="60" text-anchor="end" font-size="56" font-weight="900" fill="#7dffb2" font-family="Montserrat">♥ 72</text></svg></div>
+ <svg class="L" viewBox="0 0 1080 1920"><g id="brain0" transform="translate(420 1110)">
+  <g id="rays" opacity="0" stroke="#ffe58a" stroke-width="10" stroke-linecap="round"></g>
+  <path d="M-230 30 C -250 -120 -120 -200 0 -190 C 130 -200 250 -120 230 20 C 230 100 165 140 90 130 C 70 170 15 180 -15 155 C -80 180 -160 155 -180 115 C -225 105 -230 75 -230 30 Z" id="b0" fill="#132a33" stroke="#7fe6ff" stroke-width="7"/>
+  <path d="M-160 -90 C -115 -130 -60 -115 -45 -80 M30 -150 C 70 -115 125 -130 160 -80 M-185 20 C -150 -12 -105 0 -92 32 M100 32 C 135 0 180 8 195 38" stroke="#7fe6ff88" stroke-width="6" fill="none"/></g></svg>
+</div>
+<!-- S1: открытая петля -->
+<div class="sc" id="s1"><div class="L" style="background:radial-gradient(ellipse at 50% 35%,#2a1450,#0a0614 70%)"></div>
+ <div class="t" style="top:200px"><div class="tag" style="background:#7dffb2;color:#07050d">В КОНЦЕ</div><div style="font-size:68px;margin-top:18px">что это значит<br>для <span style="color:#7dffb2">твоих близких</span></div></div></div>
+<!-- S2: случай 2022 -->
+<div class="sc" id="s2"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#0e2340,#03070f 75%)"></div>
+ <div class="t" style="top:210px"><div class="tag" style="background:#3a6bff">2022 · СЛУЧАЙНАЯ ЗАПИСЬ</div><div style="font-size:62px;margin-top:16px">пациент, <span style="color:#ffcf3a">87 лет</span></div></div>
+ <div class="card" style="left:50px;top:440px;width:980px;height:440px;border-color:#5a8cff;background:#020a18ee;padding:0;overflow:hidden">
+  <svg width="980" height="440" viewBox="0 0 980 440"><rect id="gband" x="330" y="0" width="320" height="440" fill="#ffcf3a" opacity="0"/>
+   <path id="eeg2" d="" fill="none" stroke="#9fc0ff" stroke-width="5" filter="url(#glowS)"/>
+   <g id="stopM" opacity="0"><path d="M490 30 L490 440" stroke="#ff2e4d" stroke-width="5" stroke-dasharray="14 10"/><text x="500" y="62" font-size="32" font-weight="900" fill="#ff2e4d" font-family="Montserrat">♥ сердце остановилось</text></g>
+   <text id="gLab" x="490" y="420" text-anchor="middle" font-size="30" font-weight="800" fill="#ffcf3a" font-family="Montserrat" opacity="0">−30 сек · гамма-волны · +30 сек</text>
+   <text x="24" y="40" font-size="28" font-weight="800" fill="#9fc0ff" font-family="Montserrat">ЭЭГ</text></svg></div>
+ <div id="mem" class="card" style="left:60px;top:930px;width:660px;text-align:center;border-color:#ffcf3a;opacity:0"><div style="font-size:44px;font-weight:900">такие волны —<br>когда мы <span style="color:#ffcf3a">вспоминаем</span></div></div>
+</div>
+<!-- S3: жизнь перед глазами -->
+<div class="sc" id="s3"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#3a2a0a,#0a0702 75%)"></div>
+ <div class="t" style="top:210px"><div style="font-size:66px">жизнь <span style="color:#ffcf3a">перед глазами?</span></div></div>
+ <div id="film" style="position:absolute;top:400px;left:0;height:330px;white-space:nowrap"></div>
+ <div id="hyp" class="stamp" style="left:120px;top:800px;font-size:70px;opacity:0">ГИПОТЕЗА</div>
+ <div id="one" class="card" style="left:560px;top:820px;width:300px;text-align:center;border-color:#ffcf3a;opacity:0"><div style="font-size:64px;font-weight:900;color:#ffcf3a">1</div><div style="font-size:30px;font-weight:700">случай</div></div>
+ <div id="str" class="t glitch" style="top:1060px;font-size:84px;color:#ff2e4d;opacity:0">ДАЛЬШЕ — СТРАННЕЕ</div>
+</div>
+<!-- S4: крысы 2013 -->
+<div class="sc" id="s4"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#22123d,#07050d 75%)"></div>
+ <div class="t" style="top:210px"><div class="tag" style="background:#a34dff">2013 · КРЫСЫ</div><div style="font-size:60px;margin-top:16px">первые <span style="color:#ff2e4d">30 секунд</span></div></div>
+ <div class="card" style="left:60px;top:430px;width:960px;height:560px;border-color:#a34dff">
+  <div style="font-size:34px;font-weight:800;color:#c9b6ff">активность мозга</div>
+  <div style="position:absolute;left:120px;bottom:90px;width:240px;height:200px;background:#7d8cff;border-radius:14px 14px 0 0" id="bar1"></div>
+  <div style="position:absolute;left:520px;bottom:90px;width:240px;height:0;background:#ff2e4d;border-radius:14px 14px 0 0;box-shadow:0 0 40px #ff2e4d88" id="bar2"></div>
+  <div style="position:absolute;left:80px;bottom:30px;width:320px;text-align:center;font-size:30px;font-weight:700">бодрствует</div>
+  <div style="position:absolute;left:470px;bottom:30px;width:340px;text-align:center;font-size:30px;font-weight:700;color:#ffb3bd">сердце остановлено</div></div>
+ <svg id="ratI" class="L" viewBox="0 0 1080 1920" style="opacity:0"><g transform="translate(250 1150)"><ellipse rx="96" ry="52" fill="#bdb6d6" stroke="#0d0f18" stroke-width="7"/><circle cx="92" cy="-20" r="36" fill="#bdb6d6" stroke="#0d0f18" stroke-width="7"/><circle cx="74" cy="-52" r="16" fill="#e8a0b0" stroke="#0d0f18" stroke-width="5"/><circle cx="102" cy="-26" r="7" fill="#0d0f18"/><path d="M-92 8 C -160 0 -180 60 -120 72" stroke="#e8a0b0" stroke-width="9" fill="none"/></g></svg>
+</div>
+<!-- S5: 2 из 4 -->
+<div class="sc" id="s5"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#0c2a18,#020a05 75%)"></div>
+ <div class="t" style="top:210px"><div class="tag" style="background:#1f9a55">2023 · ЛЮДИ</div><div style="font-size:60px;margin-top:16px">умирающие пациенты</div></div>
+ <div id="pats" style="position:absolute;left:60px;top:430px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:28px"></div>
+ <div id="two" class="t" style="top:1060px;font-size:100px;color:#7dffb2;opacity:0" >2 из 4</div>
+</div>
+<!-- S6: слух -->
+<div class="sc" id="s6"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#3a0a18,#0a0306 70%)"></div>
+ <div id="zh" class="t glitch" style="top:420px;font-size:110px;color:#ff2e4d;opacity:0">САМОЕ<br>ЖУТКОЕ</div>
+ <div id="senses" style="position:absolute;left:90px;top:300px;font-weight:900;font-size:76px;line-height:1.35;opacity:0">
+  <div class="se">зрение</div><div class="se">вкус</div><div class="se">запах</div><div class="se">осязание</div><div class="se" id="hear" style="color:#7dffb2">СЛУХ</div></div>
+ <svg id="ear" class="L" viewBox="0 0 1080 1920" style="opacity:0"><g transform="translate(760 760)" fill="none" stroke-linecap="round">
+  <path d="M-60 60 C -90 -40 -40 -120 30 -110 C 100 -100 120 -20 80 30 C 50 70 40 80 40 120 C 40 160 0 170 -20 150" stroke="#7dffb2" stroke-width="16"/>
+  <path d="M-10 0 C -10 -40 40 -50 50 -10" stroke="#7dffb2" stroke-width="12"/>
+  <g id="waves" stroke="#7dffb2" stroke-width="10"><path d="M150 -60 C 180 -20 180 30 150 70"/><path d="M190 -100 C 240 -30 240 50 190 110"/><path d="M230 -140 C 300 -40 300 70 230 150"/></g></g></svg>
+ <div id="snd" class="card" style="left:60px;top:1080px;width:680px;text-align:center;border-color:#7dffb2;opacity:0"><div style="font-size:40px;font-weight:900">мозг без сознания<br><span style="color:#7dffb2">реагировал на звуки</span></div></div>
+</div>
+<!-- S7: развязка -->
+<div class="sc" id="s7"><div class="L" style="background:radial-gradient(ellipse at 50% 30%,#3a2440,#120812 70%)"></div>
+ <div class="t" style="top:210px"><div id="gov" style="font-size:96px;color:#ffd9a0">ГОВОРИ С НИМИ</div><div id="gov2" style="font-size:52px;margin-top:18px">возможно, <span style="color:#7dffb2">они слышат</span></div></div></div>
+<!-- Доктор -->
+<svg class="L" viewBox="0 0 1080 1920" id="docSvg"><g id="docPos">
+__DOC__
+</g></svg>
+</div>
+<div id="black"></div>
+<svg id="eyesGlow" viewBox="0 0 1080 1920" style="position:absolute;inset:0;opacity:0"><g id="egG"><g filter="url(#glowF)">
+ <circle cx="487" cy="805" r="40" fill="#7dffb2"/><circle cx="593" cy="805" r="40" fill="#7dffb2"/></g>
+ <circle id="gpL" cx="487" cy="807" r="15" fill="#07050d"/><circle id="gpR" cx="593" cy="807" r="15" fill="#07050d"/></g></svg>
+<div id="cta" class="t" style="top:1180px;opacity:0"><div class="tag" style="font-size:84px;padding:14px 40px;border-radius:20px;background:#7dffb2;color:#07050d;box-shadow:0 0 60px #7dffb2aa">ПОДПИШИСЬ</div></div>
+<div id="flash"></div>
+<svg id="grainL" viewBox="0 0 1080 1920" style="opacity:.07;mix-blend-mode:overlay"><rect width="1080" height="1920" filter="url(#grain)"/></svg>
+<div id="vig"></div><div id="prog"></div>
+<script>__DOCJS__</script>
+<script>
+const T=__T__, TOT=__TOT__, V=__V__, LAU=__LAU__, K=__K__, FPS=30;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), eo=x=>1-Math.pow(1-cl(x),3), eb=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pulse=(t,a,d)=>t>=a&&t<a+d?1:0;
+function hash(n){const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)}
+function scenes(t){let i=0;for(let k=0;k<T.length;k++)if(t>=T[k][0]-0.25)i=k;return i}
+const pop=(id,x,extra='')=>{$(id).style.opacity=cl(x);$(id).style.transform=extra+` scale(${eb(x)})`};
+// статичные элементы
+(function(){let r='';for(let k=0;k<14;k++){const a=k/14*Math.PI*2;r+=`<path d="M${Math.cos(a)*260} ${Math.sin(a)*230} L ${Math.cos(a)*380} ${Math.sin(a)*330}"/>`}$('rays').innerHTML=r;
+ const icons=['<circle cx="110" cy="120" r="50" fill="#ffcf3a"/><path d="M40 260 C 60 190 160 190 180 260" fill="#ffcf3a"/>','<path d="M40 250 L110 110 L180 250 Z" fill="#7dd3ff"/><rect x="85" y="190" width="50" height="60" fill="#3a2a0a"/>','<path d="M110 250 C 20 180 30 100 80 100 C 100 100 110 120 110 130 C 110 120 120 100 140 100 C 190 100 200 180 110 250 Z" fill="#ff2e4d"/>','<circle cx="110" cy="170" r="80" fill="#7dffb2"/><path d="M50 150 C 90 130 130 210 170 190" stroke="#0a0702" stroke-width="8" fill="none"/>','<circle cx="110" cy="160" r="60" fill="#ffe14a"/><g stroke="#ffe14a" stroke-width="10"><path d="M110 60V80M110 240V260M10 160H30M190 160H210"/></g>','<rect x="40" y="110" width="140" height="110" rx="16" fill="#c9b6ff"/><circle cx="110" cy="165" r="34" fill="#22123d"/>'];
+ let f='';for(let k=0;k<12;k++)f+=`<div style="display:inline-block;width:240px;height:300px;margin:15px 14px;background:#f4ead6;border:10px solid #1a120a;border-radius:10px;vertical-align:top;filter:sepia(.5)"><svg width="220" height="280" viewBox="0 0 220 300">${icons[k%6]}</svg></div>`;
+ $('film').innerHTML=f;$('film').style.background='repeating-linear-gradient(90deg,#1a120a 0 18px,transparent 18px 36px) top/100% 14px no-repeat, repeating-linear-gradient(90deg,#1a120a 0 18px,transparent 18px 36px) bottom/100% 14px no-repeat,#2a1c0e';
+ let p='';for(let k=0;k<4;k++)p+=`<div class="card" id="pt${k}" style="position:relative;height:250px;border-color:#2fd47a;text-align:center"><svg width="360" height="150" viewBox="0 0 360 150"><rect x="20" y="90" width="320" height="22" rx="8" fill="#2fd47a55"/><circle cx="70" cy="70" r="30" fill="#e6c9b0"/><rect x="100" y="60" width="230" height="34" rx="14" fill="#9fc0ff"/><path id="pw${k}" d="" stroke="#7dffb2" stroke-width="5" fill="none"/></svg><div style="font-size:32px;font-weight:800">пациент ${k+1}</div></div>`;
+ $('pats').innerHTML=p;})();
+function ecgY(x){const ph=((x%1)+1)%1;if(ph<0.06)return -10*Math.sin(ph/0.06*Math.PI);if(ph>0.12&&ph<0.14)return 20;if(ph>=0.14&&ph<0.17)return -150;if(ph>=0.17&&ph<0.2)return 50;if(ph>0.3&&ph<0.42)return -30*Math.sin((ph-0.3)/0.12*Math.PI);return 0}
+window.seek=function(t){
+ const f=Math.floor(t*FPS), v=V[Math.min(f,V.length-1)]||0;
+ const i=scenes(t), lt=t-T[i][0], d=T[i][1];
+ for(let k=0;k<T.length;k++){const st=k==0?-1:T[k][0]-0.25,en=(k+1<T.length?T[k+1][0]-0.25:TOT+1);$('s'+k).style.opacity=t>=st&&t<en?cl((t-st)/0.25):0}
+ let z=1+0.1*(1-eo((i==0?t+0.3:lt)/0.45)), sx=0, sy=0, shake=0, fl=0;
+ // S0: пульс → прямая → вспышка
+ const flat=K.vsp-1.4;
+ if(i==0){ let dd='';for(let k=0;k<=240;k++){const x=k*4, tt=t+3-(240-k)*0.012; const y=165+(tt-3<flat?ecgY(tt*1.2):0)+(hash(k+f)-.5)*3; dd+=(k?'L':'M')+x+' '+y.toFixed(1)}
+  $('ecg').setAttribute('d',dd); const dead=t>=flat; $('bpm').textContent=dead?'♥ 0':'♥ '+(72+Math.round(Math.sin(t*3)*3)); $('ecg').setAttribute('stroke',dead?'#ff2e4d':'#7dffb2'); $('bpm').setAttribute('fill',dead?'#ff2e4d':'#7dffb2');
+  const b=cl((t-K.vsp)/0.25), bd=b*(1-cl((t-K.vsp-1.6)/1.2)); $('rays').setAttribute('opacity',bd); $('rays').setAttribute('transform',`scale(${0.8+0.4*b+0.05*Math.sin(t*20)})`);
+  $('b0').setAttribute('fill',bd>0?`rgb(${19+236*bd|0},${42+180*bd|0},${51+80*bd|0})`:'#132a33'); $('brain0').setAttribute('transform',`translate(420 1110) scale(${1+0.12*bd})`);
+  fl=pulse(t,K.vsp,0.08)*0.85; shake=pulse(t,K.vsp,0.5);
+  $('s0t').style.textShadow=`${(hash(f)*14-7)|0}px 0 #ff2e4d, ${(hash(f+3)*-14+7)|0}px 0 #23e5ff`; }
+ // S2: ЭЭГ, остановка, гамма
+ if(i==2){ const p=cl(lt/(d*0.85)); let dd=''; const N=200;
+  for(let k=0;k<=N*p;k++){const u=k/N,x=10+u*960; const g=(t>K.gamma)&&Math.abs(u-0.5)<0.16; const amp=g?120*(0.6+0.4*hash(k)):30; const y=230+amp*Math.sin(k*(g?2.9:0.9)+hash(k)*2)*(0.5+0.5*hash(k+5)); dd+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  $('eeg2').setAttribute('d',dd); $('stopM').setAttribute('opacity',cl((t-K.stop)/0.2)); $('gband').setAttribute('opacity',0.18*cl((t-K.gamma)/0.3)); $('gLab').setAttribute('opacity',cl((t-K.gamma)/0.3));
+  $('eeg2').setAttribute('stroke',t>K.gamma?'#ffcf3a':'#9fc0ff'); if(pulse(t,K.stop,0.06)) fl=0.4; pop('mem',(t-K.vspom+0.3)/0.3); }
+ // S3: плёнка воспоминаний
+ if(i==3){ $('film').style.transform=`translateX(${-lt*260}px)`; $('film').style.opacity=1-0.6*cl((t-K.str)/0.3);
+  pop('hyp',(t-K.prokr-0.4)/0.25,'rotate(-8deg)'); pop('one',(t-K.odin)/0.25);
+  const s=cl((t-K.str)/0.2); $('str').style.opacity=s*(0.75+0.25*hash(f)); $('str').style.transform=`scale(${eb(s)}) skewX(${6*Math.sin(t*9)}deg)`;
+  if(pulse(t,K.str,0.4)){shake=1;fl=0.3*pulse(t,K.str,0.06)} }
+ // S4: крысы
+ if(i==4){ pop('ratI',(lt-0.1)/0.3); const g=eo((t-K.aktiv)/0.6); $('bar2').style.height=(380*g)+'px'; $('bar1').style.height='200px'; }
+ // S5: пациенты
+ if(i==5){ for(let k=0;k<4;k++){const on=(k==1||k==2)&&t>K.vsp2; const c=$('pt'+k); c.style.opacity=cl((lt-k*0.15)/0.25); c.style.borderColor=on?'#7dffb2':'#2fd47a55'; c.style.boxShadow=on?`0 0 ${40+20*Math.sin(t*8)}px #7dffb2`:'none';
+   let dd='';for(let q=0;q<=60;q++){const x=110+q*3.6; const a=on?18*(0.5+0.5*hash(q+f)):2; dd+=(q?'L':'M')+x+' '+(40+a*Math.sin(q*2.3)).toFixed(1)} $('pw'+k).setAttribute('d',dd);}
+  pop('two',(t-K.vsp2)/0.3); if(pulse(t,K.vsp2,0.06)) fl=0.35; }
+ // S6: самое жуткое → чувства гаснут → слух
+ if(i==6){ const zz=cl(lt/0.15)*(1-cl((t-K.sluh+0.3)/0.25)); $('zh').style.opacity=zz*(0.7+0.3*hash(f)); $('zh').style.transform=`scale(${1+0.05*Math.sin(t*30)})`; if(lt<0.4){shake=0.8}
+  const sv=cl((t-K.sluh+0.2)/0.25); $('senses').style.opacity=sv; document.querySelectorAll('.se').forEach((e,k)=>{if(k<4){const off=cl((t-K.sluh-0.3-k*0.35)/0.2); e.style.opacity=1-0.8*off; e.style.textDecoration=off>0.5?'line-through':'none'; e.style.color=off>0.5?'#ff2e4d':'#fff'}});
+  $('hear').style.textShadow=`0 0 ${20+20*Math.sin(t*6)}px #7dffb2`;
+  $('ear').style.opacity=cl((t-K.sluh-1.6)/0.3); document.querySelectorAll('#waves path').forEach((w,k)=>w.setAttribute('opacity',(0.5+0.5*Math.sin(t*6-k)).toFixed(2)));
+  pop('snd',(t-K.zvuk+1.0)/0.3); }
+ if(i==7){ pop('gov',(t-K.govori+0.2)/0.3); pop('gov2',(t-K.slysh+0.3)/0.3); }
+ if(shake){sx=(hash(f)-.5)*36*shake;sy=(hash(f+7)-.5)*36*shake}
+ $('stage').style.transform=`translate(${sx}px,${sy}px) scale(${z})`; $('flash').style.opacity=fl;
+ // доктор
+ let dx=905,dy=1000,ds=0.46,look=-12,hid=false;
+ if(i==1){dx=540;dy=560;ds=1;look=undefined}
+ if(i==7){dx=540;dy=520;ds=1;look=undefined}
+ if(i==3||i==5){dx=905;dy=1150;ds=0.38}
+ const lau=LAU.some(([a,b])=>t>=a&&t<b);
+ const enter=(i==0||i==2)?eo(cl((lt+0.25)/0.5)):1;
+ const r=Doctor.update(t,{v,laugh:lau,x:dx+(1-enter)*400,y:dy,s:ds,look,hidden:hid});
+ // финал: приглушить свет, светятся гогглы, CTA
+ let bk=0; if(i==7) bk=0.75*eo((t-K.podp+0.2)/0.3); $('black').style.opacity=bk;
+ const glow=i==7?eo((t-K.podp+0.2)/0.3):0; $('eyesGlow').style.opacity=glow;
+ const gs=1+0.08*Math.sin(t*6), ey=r.look||0; $('egG').setAttribute('transform',`translate(${r.shake+540*(1-gs)} ${(dy-470)+805*(1-gs)+Math.sin(t*2)*4}) scale(${gs})`); $('gpL').setAttribute('cx',487+ey); $('gpR').setAttribute('cx',593+ey);
+ const c=cl((t-K.podp)/0.3); $('cta').style.opacity=i==7?c:0; $('cta').style.transform=`scale(${i==7?eb(c)*(1+0.06*Math.sin(t*7)):0})`;
+ $('gturb').setAttribute('seed', f%97); $('prog').style.width=(100*t/TOT)+'%';
+};
+window.seek(0);
+</script></body></html>
