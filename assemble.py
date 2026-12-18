@@ -13,7 +13,7 @@ assemble.py edit.json out.mp4 [--preview]   (--preview: быстро и в 540p,
  "text": [ {"t": "3 инструмента", "start": 0.2, "end": 2.5, "y": 0.18, "size": 0.07, "color": "white", "box": true, "font": "Montserrat:Black"} ],
  "overlays": [ {"src": "logo.png", "start": 0, "end": 99, "x": 0.85, "y": 0.06, "w": 0.18, "opacity": 0.9} ],
  "music": {"src": "track.mp3", "volume": 0.25, "start": 0, "offset": 0, "duck": true, "fade_in": 0.5, "fade_out": 1.5},
- "sfx": [ {"src": "whoosh.mp3", "at": 4.4, "volume": 0.8} ],
+ "sfx": [ {"src": "whoosh.mp3", "at": 4.4, "volume": 0.8, "in": 0.0, "dur": 1.5} ],  # in/dur — необязательная обрезка
  "voice": [ {"src": "vo.wav", "at": 0.5, "volume": 1.0} ],          // закадровый голос (tts.py); музыка приглушается и под него
  "captions": {"style": "reels", "color": "FFD400", "model": "medium", "lang": "ru"},    // или {"ass": "subs.ass"}
  "grade": "contrast=1.05:saturation=1.08", "lut": "film.cube", "sharpen": 0.35,
@@ -153,7 +153,11 @@ if m:
     amix.append("[mus]")
 for j, s in enumerate(E.get("sfx", [])):
     ins += ["-i", P(s["src"])]; ms = int(s["at"] * 1000)
-    af.append(f"[{nin}:a]aresample=48000,aformat=channel_layouts=stereo,volume={s.get('volume',0.8)},adelay={ms}|{ms}[s{j}]"); amix.append(f"[s{j}]"); nin += 1
+    tr = ""
+    if s.get("in") or s.get("dur"):
+        tr = f"atrim=start={s.get('in',0)}" + (f":duration={s['dur']}" if s.get("dur") else "") + ",asetpts=PTS-STARTPTS,"
+        if s.get("dur"): tr += f"afade=t=out:st={max(0,s['dur']-0.15):.3f}:d=0.15,"
+    af.append(f"[{nin}:a]{tr}aresample=48000,aformat=channel_layouts=stereo,volume={s.get('volume',0.8)},adelay={ms}|{ms}[s{j}]"); amix.append(f"[s{j}]"); nin += 1
 af.append(f"{''.join(amix)}amix=inputs={len(amix)}:duration=first:normalize=0,alimiter=limit=0.95[amx]")
 lu = E.get("loudness", -14)
 afade = (f",afade=t=in:st=0:d={fi}" if fi else "") + (f",afade=t=out:st={T-fo:.3f}:d={fo}" if fo else "")

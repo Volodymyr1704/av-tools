@@ -1,0 +1,235 @@
+{
+ "preset": "tiktok",
+ "clips": [
+  {
+   "src": "gfx.mp4",
+   "mute": true
+  }
+ ],
+ "voice": [
+  {
+   "src": "vo.wav",
+   "at": 0
+  }
+ ],
+ "music": {
+  "src": "music/dark_suspense_6.mp3",
+  "volume": 0.42,
+  "duck": true,
+  "fade_in": 1.5,
+  "fade_out": 1.5
+ },
+ "sfx": [
+  {
+   "src": "sfx/thunder_strike_4.mp3",
+   "at": 0,
+   "volume": 0.85
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 1.0,
+   "volume": 0.45
+  },
+  {
+   "src": "sfx/whoosh_1.mp3",
+   "at": 6.08,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 6.23,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/whoosh_1.mp3",
+   "at": 13.45,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 13.6,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/whoosh_1.mp3",
+   "at": 21.94,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 22.09,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/whoosh_1.mp3",
+   "at": 29.75,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 29.9,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/whoosh_1.mp3",
+   "at": 40.76,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 40.91,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/whoosh_1.mp3",
+   "at": 52.69,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 52.84,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/whoosh_1.mp3",
+   "at": 61.94,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 62.09,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/sword_unsheathe_1.mp3",
+   "at": 7.3,
+   "volume": 0.45,
+   "dur": 1.8
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 15.2,
+   "volume": 0.22
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 15.5,
+   "volume": 0.22
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 15.8,
+   "volume": 0.22
+  },
+  {
+   "src": "sfx/metal_blade_slide_1.mp3",
+   "at": 19.5,
+   "volume": 0.6
+  },
+  {
+   "src": "sfx/wood_heavy_thud_1.mp3",
+   "at": 19.405,
+   "volume": 0.85,
+   "dur": 1.0
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 19.78,
+   "volume": 0.5
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 20.9,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/heartbeat_2.mp3",
+   "at": 24.7,
+   "volume": 0.5
+  },
+  {
+   "src": "sfx/heartbeat_2.mp3",
+   "at": 25.8,
+   "volume": 0.5
+  },
+  {
+   "src": "sfx/heartbeat_2.mp3",
+   "at": 27.0,
+   "volume": 0.5
+  },
+  {
+   "src": "sfx/heartbeat_2.mp3",
+   "at": 28.4,
+   "volume": 0.5
+  },
+  {
+   "src": "sfx/paper_swoosh_3.mp3",
+   "at": 30.3,
+   "volume": 0.5
+  },
+  {
+   "src": "sfx/glitch_3.mp3",
+   "at": 34.4,
+   "volume": 0.35
+  },
+  {
+   "src": "sfx/glitch_3.mp3",
+   "at": 35.4,
+   "volume": 0.35
+  },
+  {
+   "src": "sfx/paper_swoosh_3.mp3",
+   "at": 37.8,
+   "volume": 0.4
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 40.3,
+   "volume": 0.5
+  },
+  {
+   "src": "sfx/heart_monitor_flatline_1.mp3",
+   "at": 47.4,
+   "volume": 0.22,
+   "dur": 3.6
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 51.5,
+   "volume": 0.5
+  },
+  {
+   "src": "sfx/glitch_3.mp3",
+   "at": 51.5,
+   "volume": 0.4
+  },
+  {
+   "src": "sfx/chicken_cluck_1.mp3",
+   "at": 53.2,
+   "volume": 0.45,
+   "dur": 3.0
+  },
+  {
+   "src": "sfx/paper_swoosh_3.mp3",
+   "at": 58.6,
+   "volume": 0.35
+  },
+  {
+   "src": "sfx/cinematic_boom_2.mp3",
+   "at": 61.0,
+   "volume": 0.3
+  },
+  {
+   "src": "sfx/light_switch_1.mp3",
+   "at": 64.65,
+   "volume": 0.8
+  }
+ ],
+ "captions": {
+  "words": "words.json",
+  "style": "reels",
+  "pos": 0.775,
+  "color": "FF2E4D"
+ },
+ "fade_out": 0.5
+}

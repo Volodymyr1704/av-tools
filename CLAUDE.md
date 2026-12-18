@@ -12,6 +12,7 @@
 ## Монтаж
 - tts.py "текст" vo.wav — ОЗВУЧКА. По умолчанию OmniVoice, голос narrator2 (★ ЛЮБИМЫЙ ГОЛОС ПОЛЬЗОВАТЕЛЯ — живой мужской рассказчик). Другие: narrator (чище, ровнее), deep, lively; --design "male, ..."; --clone ref.wav (только с согласия!); --engine silero --voice aidar — быстро. CPU: ~5 с на 1 с речи. В assemble: "voice":[{"src":"vo.wav","at":0.3}]
 - motion.py scene.html out.mp4 [--dur 8] [--alpha] — моушн-графика С НУЛЯ из HTML/CSS-анимации (титры, карточки, интерфейсы, инфографика)
+- ПЕРСОНАЖ «Доктор Безумов» (маскот канала): /opt/av-tools/characters/doctor/ — doctor.svg.part (молодой безумный учёный, тёмные волосы с седой прядью, гогглы, руки скрещены — «серьёзно рассказывает»; БЕЗ колбы и жестов пальцами) + doctor.js (Doctor.update(t,{v,laugh,x,y,s,look}) — рот по голосу, моргание, смех). Голос доктора — deep. lipsync.py vo.wav env.json — огибающая голоса по кадрам для рта. Готовый пример ролика: characters/doctor/example/ (scene.tpl.html + build.py)
 - assemble.py edit.json out.mp4 [--preview] — сборка по монтажному листу (формат в `-h`): клипы, переходы xfade,
   фото с Ken Burns, титры, логотип, музыка с ducking под голос, SFX, субтитры, грейд, финальная громкость
 - jumpcut.py — вырезать паузы; reframe.py — 16:9↔9:16 (blur/crop/face); captions.py — субтитры Reels-стиля

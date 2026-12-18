@@ -5,7 +5,7 @@ apt-get update -qq || true
 apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-rus tesseract-ocr-ukr fonts-montserrat fonts-roboto fonts-inter fonts-noto-color-emoji >/dev/null || true
 pip install -q panns-inference librosa openai-whisper pytesseract "opencv-python-headless<5" pyyaml omegaconf edge-tts praat-parselmouth omnivoice soundfile
 SRC="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p /opt/av-tools ~/.claude && cp "$SRC"/*.py /opt/av-tools/ && mkdir -p /opt/av-tools/voices && cp "$SRC"/voices/*.pt /opt/av-tools/voices/ && chmod +x /opt/av-tools/*.py
+mkdir -p /opt/av-tools ~/.claude && cp "$SRC"/*.py /opt/av-tools/ && mkdir -p /opt/av-tools/voices && cp "$SRC"/voices/*.pt /opt/av-tools/voices/ && cp -r "$SRC"/characters /opt/av-tools/ && chmod +x /opt/av-tools/*.py
 python3 - "$SRC/CLAUDE.md" <<'PY'
 import sys, os, re
 p = os.path.expanduser("~/.claude/CLAUDE.md"); old = open(p).read() if os.path.exists(p) else ""
