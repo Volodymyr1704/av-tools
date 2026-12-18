@@ -11,7 +11,7 @@ VOICES = {"dmitry": "ru-RU-DmitryNeural", "svetlana": "ru-RU-SvetlanaNeural", "o
 SILERO = {"ru": ("ru", "v4_ru", ["aidar", "baya", "kseniya", "xenia", "eugene"]), "uk": ("ua", "v4_ua", ["mykyta"])}
 p = argparse.ArgumentParser(); p.add_argument("text", nargs="?"); p.add_argument("o", nargs="?"); p.add_argument("--voice", default="dmitry")
 p.add_argument("--rate", default="+0%"); p.add_argument("--pitch", default="+0Hz"); p.add_argument("--engine", default="auto", choices=["auto","edge","silero"])
-p.add_argument("--list", nargs="?", const="ru"); p.add_argument("--lufs", type=float, default=-16)
+p.add_argument("--list", nargs="?", const="ru"); p.add_argument("--tempo", default="fast", help="silero: x-slow|slow|medium|fast|x-fast"); p.add_argument("--tone", default="medium", help="silero: x-low|low|medium|high|x-high"); p.add_argument("--lufs", type=float, default=-16)
 a = p.parse_args()
 if a.list:
     import edge_tts
@@ -65,7 +65,8 @@ def silero():
     for t in chunks:
         if t.strip() == "<pause>": out.append(np.zeros(int(48000 * 0.5), np.float32)); continue
         for part in [t[i:i+900] for i in range(0, len(t), 900)]:
-            out.append(m.apply_tts(text=translit(part), speaker=speaker, sample_rate=48000, put_accent=True, put_yo=True).numpy())
+            ss = f'<speak><prosody rate="{a.tempo}" pitch="{a.tone}">{translit(part).replace("&"," и ").replace("<","").replace(">","")}</prosody></speak>'
+            out.append(m.apply_tts(ssml_text=ss, speaker=speaker, sample_rate=48000, put_accent=True, put_yo=True).numpy())
             out.append(np.zeros(int(48000 * 0.18), np.float32))  # дыхание между фразами
     au = np.concatenate(out); w = wave.open(raw + ".wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
     w.writeframes((np.clip(au, -1, 1) * 32767).astype("<i2").tobytes()); w.close(); return raw + ".wav"
@@ -77,8 +78,8 @@ for eng in (["edge", "silero"] if a.engine == "auto" else [a.engine]):
         print(f"[{eng} недоступен: {str(e)[:120]} — пробую дальше]", file=sys.stderr)
 if not src: raise SystemExit("озвучка не удалась")
 # мастеринг голоса: срез низа, лёгкая компрессия, присутствие, громкость
-af = (f"highpass=f=70,equalizer=f=3000:t=q:w=1:g=1.5,acompressor=threshold=-18dB:ratio=2.5:attack=5:release=100,"
-      f"loudnorm=I={a.lufs}:TP=-1.5:LRA=7,aresample=48000")
+af = (f"highpass=f=75,lowpass=f=11000,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=4500:t=q:w=1.5:g=-3,equalizer=f=8000:t=q:w=2:g=-3,"
+      f"loudnorm=I={a.lufs}:TP=-1.5:LRA=9,aresample=48000")  # мягкая обработка: убирает «хрип» Silero
 subprocess.run(["ffmpeg","-v","error","-y","-i",src,"-af",af,"-ac","2","-c:a","pcm_s24le",a.o], check=True)
 if words: json.dump({"words": words}, open(os.path.splitext(a.o)[0] + ".words.json", "w"), ensure_ascii=False, indent=1)
 d = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",a.o]))
