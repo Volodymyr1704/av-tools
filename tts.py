@@ -1,5 +1,5 @@
 """Озвучка текста (закадровый голос). Движки: omni (OmniVoice — живой голос, клон, дизайн голоса), silero (быстрый, офлайн), edge.
-Голоса omni: narrator (★ по умолчанию, самый чистый, 128 Гц), narrator2 (живее), deep (низкий, 105 Гц), lively (энергичный)
+Голоса omni: narrator2 (★ по умолчанию — выбор пользователя, живая интонация, 128 Гц), narrator (самый чистый), deep (низкий, 105 Гц), lively (энергичный)
   --clone ref.wav [--ref-text "..."]  — клон любого голоса по записи 3-10 с (ТОЛЬКО с согласия владельца голоса!)
   --design "male, middle-aged, very low pitch" — новый голос по описанию (gender/age/pitch, англ.)
   --save-voice name — сохранить клон/дизайн как голос в voices/name.pt
@@ -14,7 +14,7 @@ import argparse, asyncio, json, os, subprocess, sys, tempfile
 VOICES = {"dmitry": "ru-RU-DmitryNeural", "svetlana": "ru-RU-SvetlanaNeural", "ostap": "uk-UA-OstapNeural", "polina": "uk-UA-PolinaNeural",
           "guy": "en-US-GuyNeural", "jenny": "en-US-JennyNeural", "andrew": "en-US-AndrewMultilingualNeural", "ava": "en-US-AvaMultilingualNeural"}
 SILERO = {"ru": ("ru", "v4_ru", ["aidar", "baya", "kseniya", "xenia", "eugene"]), "uk": ("ua", "v4_ua", ["mykyta"])}
-p = argparse.ArgumentParser(); p.add_argument("text", nargs="?"); p.add_argument("o", nargs="?"); p.add_argument("--voice", default="narrator")
+p = argparse.ArgumentParser(); p.add_argument("text", nargs="?"); p.add_argument("o", nargs="?"); p.add_argument("--voice", default="narrator2")
 p.add_argument("--clone"); p.add_argument("--ref-text"); p.add_argument("--design"); p.add_argument("--save-voice"); p.add_argument("--fast", action="store_true")
 p.add_argument("--speed", type=float, default=1.0, help="omni: скорость речи")
 p.add_argument("--rate", default="+0%"); p.add_argument("--pitch", default="+0Hz"); p.add_argument("--engine", default="auto", choices=["auto","omni","silero","edge"])
