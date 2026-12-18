@@ -139,7 +139,7 @@ for j, s in enumerate(E.get("sfx", [])):
 af.append(f"{''.join(amix)}amix=inputs={len(amix)}:duration=first:normalize=0,alimiter=limit=0.95[amx]")
 lu = E.get("loudness", -14)
 afade = (f",afade=t=in:st=0:d={fi}" if fi else "") + (f",afade=t=out:st={T-fo:.3f}:d={fo}" if fo else "")
-af.append(f"[amx]loudnorm=I={lu}:TP=-1:LRA=11{afade},aresample=48000[aout]")
+af.append(f"[amx]loudnorm=I={lu}:TP=-1.5:LRA=11{afade},aresample=48000,alimiter=limit=0.84:level=0:attack=2:release=50[aout]")
 vcodec = VARGS if not A.preview else ["-c:v","libx264","-preset","veryfast","-crf","23"]
 pix = [] if "-pix_fmt" in vcodec else ["-pix_fmt","yuv420p"]
 aud = ["-c:a","pcm_s24le"] if E.get("preset") == "master" else ["-c:a","aac","-b:a",AB or "320k","-ar","48000"]

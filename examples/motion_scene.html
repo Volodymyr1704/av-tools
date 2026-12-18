@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:radial-gradient(circle at 50% 30%,#1d1a14,#0b0a08 70%);font-family:Montserrat,Inter,sans-serif;color:#fff;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:radial-gradient(#ffffff14 2px,transparent 2px);background-size:48px 48px;animation:drift 8s linear both}
+@keyframes drift{to{background-position:0 -200px}}
+h1{position:absolute;top:260px;width:100%;text-align:center;font-weight:900;font-size:110px;line-height:1.05;letter-spacing:-2px}
+h1 span{display:inline-block;opacity:0;transform:translateY(60px) scale(.9);animation:up .6s cubic-bezier(.2,.9,.3,1.3) both}
+h1 .y{color:#FFB21E;text-shadow:0 0 40px #ff9d0066}
+@keyframes up{to{opacity:1;transform:none}}
+.card{position:absolute;left:110px;width:860px;height:170px;border-radius:32px;background:#1a1712;border:3px solid #3a3226;display:flex;align-items:center;padding:0 44px;gap:36px;
+ opacity:0;transform:translateX(-120px);animation:slide .7s cubic-bezier(.2,.9,.25,1.15) both}
+.card .ic{width:96px;height:96px;border-radius:24px;background:#FFB21E22;border:3px solid #FFB21E;display:grid;place-items:center;font-size:52px}
+.card b{font-size:56px;font-weight:800}.card small{display:block;font-size:32px;color:#a99f8e;font-weight:500;margin-top:6px}
+.card .ok{margin-left:auto;width:72px;height:72px;border-radius:50%;border:4px solid #4ade80;color:#4ade80;display:grid;place-items:center;font-size:40px;font-weight:900;
+ opacity:0;transform:scale(0);animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes slide{to{opacity:1;transform:none}} @keyframes pop{to{opacity:1;transform:none}}
+.hl{animation:slide .7s cubic-bezier(.2,.9,.25,1.15) both, glow 1.2s ease-in-out 4.6s 2 alternate}
+@keyframes glow{to{border-color:#FFB21E;box-shadow:0 0 60px #FFB21E55}}
+.term{position:absolute;left:110px;top:1380px;width:860px;border-radius:28px;background:#0f0e0c;border:3px solid #2c271f;padding:36px 44px;font-family:'DejaVu Sans Mono',monospace;font-size:36px;color:#d8cfbf;
+ opacity:0;animation:slide .6s ease-out 3.2s both}
+.term i{color:#FFB21E;font-style:normal}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;animation:type 1.4s steps(22) 3.7s both}
+@keyframes type{to{width:22ch}}
+.res{opacity:0;animation:pop .3s ease-out 5.3s both;color:#4ade80;margin-top:14px}
+.bar{position:absolute;left:0;bottom:0;height:14px;background:#FFB21E;width:0;animation:bar 8s linear both}@keyframes bar{to{width:100%}}
+</style></head><body><div class="grid"></div>
+<h1><span style="animation-delay:.1s">Claude</span> <span style="animation-delay:.25s">теперь</span><br><span class="y" style="animation-delay:.45s">монтирует</span><br><span style="animation-delay:.65s">видео</span></h1>
+<div class="card" style="top:800px;animation-delay:1.3s"><div class="ic">👁</div><div><b>Глаза</b><small>раскадровка · OCR</small></div><div class="ok" style="animation-delay:2.0s">✓</div></div>
+<div class="card hl" style="top:1000px;animation-delay:1.6s"><div class="ic">👂</div><div><b>Уши</b><small>Whisper · PANNs · биты</small></div><div class="ok" style="animation-delay:2.3s">✓</div></div>
+<div class="card" style="top:1200px;animation-delay:1.9s;display:none"></div>
+<div class="term"><i>$</i> <span class="typed">assemble edit.json out</span><div class="res">✓ 1080×1920 · −14 LUFS · QC ok</div></div>
+<div class="bar"></div></body></html>

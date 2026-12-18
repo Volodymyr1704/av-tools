@@ -9,6 +9,7 @@
 - ocr.py video — текст в кадре; cues.py video — где просится звук (смены сцен)
 
 ## Монтаж
+- motion.py scene.html out.mp4 [--dur 8] [--alpha] — моушн-графика С НУЛЯ из HTML/CSS-анимации (титры, карточки, интерфейсы, инфографика)
 - assemble.py edit.json out.mp4 [--preview] — сборка по монтажному листу (формат в `-h`): клипы, переходы xfade,
   фото с Ken Burns, титры, логотип, музыка с ducking под голос, SFX, субтитры, грейд, финальная громкость
 - jumpcut.py — вырезать паузы; reframe.py — 16:9↔9:16 (blur/crop/face); captions.py — субтитры Reels-стиля
