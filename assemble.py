@@ -14,6 +14,7 @@ assemble.py edit.json out.mp4 [--preview]   (--preview: быстро и в 540p,
  "overlays": [ {"src": "logo.png", "start": 0, "end": 99, "x": 0.85, "y": 0.06, "w": 0.18, "opacity": 0.9} ],
  "music": {"src": "track.mp3", "volume": 0.25, "start": 0, "offset": 0, "duck": true, "fade_in": 0.5, "fade_out": 1.5},
  "sfx": [ {"src": "whoosh.mp3", "at": 4.4, "volume": 0.8} ],
+ "voice": [ {"src": "vo.wav", "at": 0.5, "volume": 1.0} ],          // закадровый голос (tts.py); музыка приглушается и под него
  "captions": {"style": "reels", "color": "FFD400", "model": "medium", "lang": "ru"},    // или {"ass": "subs.ass"}
  "grade": "contrast=1.05:saturation=1.08", "lut": "film.cube", "sharpen": 0.35,
  "fade_in": 0.3, "fade_out": 0.5, "loudness": -14
@@ -29,6 +30,8 @@ if W is None: W, H, FPS = E.get("width", 1920), E.get("height", 1080), E.get("fp
 FPS = E.get("fps", FPS)
 if A.preview: W, H = W // 2 - (W // 2) % 2, H // 2 - (H // 2) % 2
 tmp = tempfile.mkdtemp(prefix="asm_"); fit = E.get("fit", "crop")
+vo = E.get("voice", [])
+if isinstance(vo, dict): vo = [vo]
 def sh(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode: print(r.stderr[-3000:], file=sys.stderr); raise SystemExit(f"ffmpeg error: {' '.join(cmd[:12])}...")
@@ -109,6 +112,14 @@ if cap:
     if not cap.get("ass"):
         args = ["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "captions.py"), joined, "--ass-only", ass, "--style", cap.get("style","reels"),
                 "--color", cap.get("color","FFD400"), "--pos", str(cap.get("pos", 0.70)), "--max-words", str(cap.get("max_words", 3))]
+        if not cap.get("words") and vo:  # субтитры по озвучке: расшифровать голос и сдвинуть на его время
+            wj = f"{tmp}/voice_words.json"; allw = []
+            for j, v_ in enumerate(vo):
+                subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "transcribe.py"), P(v_["src"]), "--json", f"{tmp}/vw{j}.json",
+                                "--model", cap.get("model","medium")] + (["--lang", cap["lang"]] if cap.get("lang") else []) + (["--prompt", cap["prompt"]] if cap.get("prompt") else []),
+                               check=True, capture_output=True)
+                allw += [{"w": w["w"], "s": w["s"] + v_.get("at", 0), "e": w["e"] + v_.get("at", 0)} for w in json.load(open(f"{tmp}/vw{j}.json"))["words"]]
+            json.dump({"words": allw}, open(wj, "w"), ensure_ascii=False); cap["words"] = wj
         if cap.get("words"): args += ["--words", P(cap["words"])]
         else: args += ["--model", cap.get("model","medium")] + (["--lang", cap["lang"]] if cap.get("lang") else []) + (["--prompt", cap["prompt"]] if cap.get("prompt") else [])
         if cap.get("upper"): args.append("--upper")
@@ -121,7 +132,14 @@ fades = (f",fade=t=in:st=0:d={fi}" if fi else "") + (f",fade=t=out:st={T-fo:.3f}
 vf.append(f"{v}format=yuv420p{fades},setsar=1[vout]")
 # звук: дорожка клипов + музыка (с приглушением под голос) + эффекты
 nin = sum(1 for x in ins if x == "-i")
-amix = ["[0:a]"]; af.append("[0:a]asplit=2[voice][vkey]") if E.get("music", {}).get("duck") else None
+main = "[0:a]"
+if vo:
+    labs = ["[0:a]"]
+    for j, v_ in enumerate(vo):
+        ins += ["-i", P(v_["src"])]; ms = int(v_.get("at", 0) * 1000)
+        af.append(f"[{nin}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v_.get('volume',1.0)},adelay={ms}|{ms}[vo{j}]"); labs.append(f"[vo{j}]"); nin += 1
+    af.append(f"{''.join(labs)}amix=inputs={len(labs)}:duration=first:normalize=0[main]"); main = "[main]"
+amix = [main]; af.append(f"{main}asplit=2[voice][vkey]") if E.get("music", {}).get("duck") else None
 if E.get("music", {}).get("duck"): amix = ["[voice]"]
 m = E.get("music")
 if m:
