@@ -1,5 +1,5 @@
 import json, os, subprocess, soundfile as sf, numpy as np
-EST=[6.2,3.2,11,8,9,8,9,6.5]
+EST=[6.87,3.2,11,8,9,8,9,6.5]
 segs=[sf.read(f"seg{k}.wav")[0] if os.path.exists(f"seg{k}.wav") else None for k in range(8)]
 SR=48000; START=0.2; GAP=0.4
 T=[];t=START
@@ -14,14 +14,15 @@ sf.write("vo.wav",out[:int(TOT*SR)],SR)
 subprocess.run(["python3","/opt/av-tools/lipsync.py","vo.wav","env.json"],check=True,capture_output=True)
 V=json.load(open("env.json"))
 # якорные слова: имя -> (слово, номер вхождения, сегмент, доля-запаска)
-A={"vsp":("вспыхнул",1,0,0.8),"stop":("остановилось",1,2,0.35),"gamma":("всплеск",1,2,0.65),"vspom":("вспоминаем",1,2,0.92),
+A={"stop0":("остановится",1,0,0.25),"t30":("30|тридцат",1,0,0.45),"vsp":("работать",1,0,0.55),"stop":("остановилось",1,2,0.35),"gamma":("всплеск",1,2,0.65),"vspom":("вспоминаем",1,2,0.92),
    "prokr":("прокручивает",1,3,0.3),"odin":("один",1,3,0.65),"str":("страннее",1,3,0.9),"aktiv":("активнее",1,4,0.75),
-   "vsp2":("вспыхнул",2,5,0.6),"appar":("аппарата",1,5,0.9),"zhut":("жуткое",1,6,0.15),"sluh":("Слух",1,6,0.35),"zvuk":("звуки",1,6,0.95),
+   "vsp2":("вспыхнул",1,5,0.6),"appar":("аппарата",1,5,0.9),"zhut":("жуткое",1,6,0.15),"sluh":("Слух",1,6,0.35),"zvuk":("звуки",1,6,0.95),
    "govori":("говори",1,7,0.35),"slysh":("слышит",1,7,0.7),"podp":("Подпишись",1,7,0.88)}
 W=json.load(open("words.json"))["words"] if os.path.exists("words.json") else []
 K={}
 for n,(w,occ,sg,fr) in A.items():
-    hits=[x["s"] for x in W if x["w"].strip(".,!?—…").lower().startswith(w.lower())]
+    lo,hi=T[sg][0]-0.3,T[sg][0]+T[sg][1]+0.3
+    hits=[x["s"] for x in W if lo<=x["s"]<=hi and any(x["w"].strip(".,!?—…").lower().startswith(a.lower()) for a in w.split("|"))]
     K[n]=round(hits[occ-1],2) if len(hits)>=occ else round(T[sg][0]+T[sg][1]*fr,2)
 json.dump({"T":T,"TOT":TOT,"K":K},open("timing.json","w"))
 h=open("scene.tpl.html").read()

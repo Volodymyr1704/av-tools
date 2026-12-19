@@ -23,11 +23,12 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07
 <div id="stage">
 <!-- S0: монитор + вспышка мозга -->
 <div class="sc" id="s0"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#0b2a2a,#020808 75%)"></div>
- <div class="t" style="top:200px"><div id="s0t" class="glitch" style="font-size:100px;line-height:1.02">МОЗГ В МОМЕНТ<br><span style="color:#ff2e4d">СМЕРТИ</span></div></div>
+ <div class="t" style="top:200px"><div id="s0t" class="glitch" style="font-size:104px;line-height:1.02">СЕРДЦЕ ВСТАЛО.<br><span style="color:#ff2e4d">МОЗГ — НЕТ.</span></div></div>
  <div class="card" style="left:60px;top:470px;width:960px;height:330px;border-color:#2fd47a;background:#021208ee;padding:0;overflow:hidden">
   <svg width="960" height="330" viewBox="0 0 960 330"><path id="ecg" d="" fill="none" stroke="#7dffb2" stroke-width="6" filter="url(#glowS)" stroke-linejoin="round"/>
    <text x="24" y="50" font-size="30" font-weight="800" fill="#7dffb2" font-family="Montserrat">ПУЛЬС</text>
    <text id="bpm" x="936" y="60" text-anchor="end" font-size="56" font-weight="900" fill="#7dffb2" font-family="Montserrat">♥ 72</text></svg></div>
+ <div id="s30" class="stamp" style="z-index:5;left:640px;top:880px;font-size:86px;transform:rotate(8deg);opacity:0;border-color:#ffcf3a;color:#ffcf3a">30 СЕК</div>
  <svg class="L" viewBox="0 0 1080 1920"><g id="brain0" transform="translate(420 1110)">
   <g id="rays" opacity="0" stroke="#ffe58a" stroke-width="10" stroke-linecap="round"></g>
   <path d="M-230 30 C -250 -120 -120 -200 0 -190 C 130 -200 250 -120 230 20 C 230 100 165 140 90 130 C 70 170 15 180 -15 155 C -80 180 -160 155 -180 115 C -225 105 -230 75 -230 30 Z" id="b0" fill="#132a33" stroke="#7fe6ff" stroke-width="7"/>
@@ -122,12 +123,12 @@ window.seek=function(t){
  for(let k=0;k<T.length;k++){const st=k==0?-1:T[k][0]-0.25,en=(k+1<T.length?T[k+1][0]-0.25:TOT+1);$('s'+k).style.opacity=t>=st&&t<en?cl((t-st)/0.25):0}
  let z=1+0.1*(1-eo((i==0?t+0.3:lt)/0.45)), sx=0, sy=0, shake=0, fl=0;
  // S0: пульс → прямая → вспышка
- const flat=K.vsp-1.4;
+ const flat=K.stop0;
  if(i==0){ let dd='';for(let k=0;k<=240;k++){const x=k*4, tt=t+3-(240-k)*0.012; const y=165+(tt-3<flat?ecgY(tt*1.2):0)+(hash(k+f)-.5)*3; dd+=(k?'L':'M')+x+' '+y.toFixed(1)}
   $('ecg').setAttribute('d',dd); const dead=t>=flat; $('bpm').textContent=dead?'♥ 0':'♥ '+(72+Math.round(Math.sin(t*3)*3)); $('ecg').setAttribute('stroke',dead?'#ff2e4d':'#7dffb2'); $('bpm').setAttribute('fill',dead?'#ff2e4d':'#7dffb2');
-  const b=cl((t-K.vsp)/0.25), bd=b*(1-cl((t-K.vsp-1.6)/1.2)); $('rays').setAttribute('opacity',bd); $('rays').setAttribute('transform',`scale(${0.8+0.4*b+0.05*Math.sin(t*20)})`);
+  const b=cl((t-K.vsp)/0.25), bd=b*(0.7+0.3*Math.sin((t-K.vsp)*7)); $('rays').setAttribute('opacity',bd); $('rays').setAttribute('transform',`scale(${0.8+0.4*b+0.05*Math.sin(t*20)})`);
   $('b0').setAttribute('fill',bd>0?`rgb(${19+236*bd|0},${42+180*bd|0},${51+80*bd|0})`:'#132a33'); $('brain0').setAttribute('transform',`translate(420 1110) scale(${1+0.12*bd})`);
-  fl=pulse(t,K.vsp,0.08)*0.85; shake=pulse(t,K.vsp,0.5);
+  fl=Math.max(pulse(t,K.vsp,0.08)*0.85,pulse(t,flat,0.05)*0.4); shake=Math.max(pulse(t,K.vsp,0.5),pulse(t,flat,0.25)*0.6); pop('s30',(t-K.t30)/0.25,'rotate(8deg)');
   $('s0t').style.textShadow=`${(hash(f)*14-7)|0}px 0 #ff2e4d, ${(hash(f+3)*-14+7)|0}px 0 #23e5ff`; }
  // S2: ЭЭГ, остановка, гамма
  if(i==2){ const p=cl(lt/(d*0.85)); let dd=''; const N=200;
