@@ -1,0 +1,286 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07050d;font-family:Montserrat,Inter,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;transform-origin:540px 900px}
+.L{position:absolute;inset:0}
+.sc{position:absolute;inset:0;opacity:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1}
+.tag{display:inline-block;font-weight:900;font-size:40px;letter-spacing:2px;padding:8px 22px;border-radius:12px;background:#ff2e4d;color:#fff}
+.card{position:absolute;border-radius:26px;padding:22px 26px;background:#120c22ee;border:4px solid #3c2a6a}
+.stamp{position:absolute;border:9px solid #ff2e4d;color:#ff2e4d;font-weight:900;padding:6px 26px;border-radius:16px;background:#000a;white-space:nowrap}
+.sfxw{position:absolute;font-weight:900;font-style:italic;color:#ff2e4d;-webkit-text-stroke:3px #1a0006;text-shadow:5px 5px 0 #1a0006;opacity:0;white-space:nowrap}
+#flash,#black,#vig,#grainL,#redv,#tun{position:absolute;inset:0;pointer-events:none}
+#flash{background:#fff;opacity:0}#black{background:#000;opacity:0}
+#vig{background:radial-gradient(ellipse at 50% 45%,transparent 45%,#000c 100%)}
+#redv{background:radial-gradient(ellipse at 50% 45%,transparent 38%,#b0001ecc 100%);opacity:0}
+#prog{position:absolute;left:0;bottom:0;height:12px;background:linear-gradient(90deg,#7dffb2,#ff2e4d);width:0}
+#hud{position:absolute;left:40px;right:40px;top:250px;display:flex;justify-content:space-between;opacity:0}
+.hb{background:#000b;border:4px solid #ff2e4d;border-radius:18px;padding:10px 20px;text-align:center}
+.hb small{display:block;font-size:24px;font-weight:800;letter-spacing:2px;color:#ffb3bd}
+.hb b{display:block;font-size:56px;font-weight:900;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="glowF"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glowS"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="grain"><feTurbulence id="gturb" type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/><feColorMatrix type="saturate" values="0"/></filter>
+ <linearGradient id="blade" x1="0" x2="1"><stop offset="0" stop-color="#8d99ad"/><stop offset=".5" stop-color="#e8eef8"/><stop offset="1" stop-color="#6b768a"/></linearGradient>
+ <linearGradient id="bladeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d99ad"/><stop offset=".5" stop-color="#e8eef8"/><stop offset="1" stop-color="#6b768a"/></linearGradient>
+</defs></svg>
+<div id="stage">
+<!-- S0 рентген: меч у аорты -->
+<div class="sc" id="s0"><div class="L" style="background:radial-gradient(ellipse at 50% 50%,#0a2440,#02060c 75%)"></div>
+ <svg class="L" viewBox="0 0 1080 1920"><g transform="translate(540 0)">
+  <g fill="none" stroke="#7fd8ff" stroke-width="7" filter="url(#glowS)">
+   <ellipse cx="0" cy="430" rx="95" ry="110"/><path d="M-45 535 L -45 585 M45 535 L 45 585"/>
+   <path d="M-45 585 C -170 595 -250 630 -270 700 L -300 1080 M45 585 C 170 595 250 630 270 700 L 300 1080"/>
+   <path d="M-220 680 C -230 900 -210 1150 -180 1400 L 180 1400 C 210 1150 230 900 220 680"/>
+   <g stroke="#7fd8ff88" stroke-width="5"><path d="M-160 700 C -60 680 60 680 160 700 M-170 765 C -60 745 60 745 170 765 M-175 830 C -60 810 60 810 175 830 M-175 895 C -60 875 60 875 175 895 M-170 960 C -60 940 60 940 170 960"/>
+   <path d="M-160 1290 C -80 1370 80 1370 160 1290"/></g>
+   <g stroke="#7fd8ff" stroke-width="6">
+    <rect x="-22" y="640" width="44" height="36" rx="8"/><rect x="-22" y="690" width="44" height="36" rx="8"/><rect x="-22" y="740" width="44" height="36" rx="8"/><rect x="-22" y="790" width="44" height="36" rx="8"/><rect x="-24" y="840" width="48" height="40" rx="8"/><rect x="-24" y="894" width="48" height="40" rx="8"/><rect x="-26" y="948" width="52" height="44" rx="8"/><rect x="-26" y="1006" width="52" height="44" rx="8"/><rect x="-28" y="1064" width="56" height="46" rx="8"/><rect x="-28" y="1124" width="56" height="46" rx="8"/><rect x="-30" y="1184" width="60" height="48" rx="8"/></g>
+  </g>
+  <path id="aorta" d="M48 600 C 70 640 70 680 60 720 L 52 1180 M52 1180 L 0 1300 M52 1180 L 104 1300" fill="none" stroke="#ff2e4d" stroke-width="24" stroke-linecap="round" filter="url(#glowS)"/>
+  <g id="sw0"><path d="M-700 1090 L -60 1062 L -10 1076 L -60 1090 L -700 1118 Z" fill="url(#blade)" stroke="#141826" stroke-width="5"/>
+   <rect x="-740" y="1040" width="26" height="110" rx="6" fill="#c98a2a" stroke="#141826" stroke-width="5"/><rect x="-850" y="1088" width="112" height="30" rx="10" fill="#5a3510" stroke="#141826" stroke-width="5"/></g>
+  <g id="cm0" opacity="0"><circle cx="22" cy="1076" r="70" fill="none" stroke="#ff2e4d" stroke-width="8"/><path d="M-6 1150 L -6 1190 M48 1150 L 48 1190 M-6 1172 L 48 1172" stroke="#ffcf3a" stroke-width="6"/></g>
+ </g></svg>
+ <div id="cmT" class="t" style="top:470px;font-size:150px;color:#ff2e4d;opacity:0;text-shadow:6px 0 #ff2e4d55,-6px 0 #23e5ff55">1 СМ</div>
+ <div id="aoT" class="tag" style="position:absolute;left:640px;top:1240px;opacity:0">АОРТА</div>
+ <div id="hr0" class="sfxw" style="left:120px;top:880px;font-size:110px;transform:rotate(-10deg)">ХРУСТ!</div>
+</div>
+<!-- S1 карта: 2 часа до лекаря -->
+<div class="sc" id="s1"><div class="L" style="background:radial-gradient(ellipse at 50% 50%,#3a2a16,#120a04 80%)"></div>
+ <svg class="L" viewBox="0 0 1080 1920"><g opacity=".25" stroke="#c9a46a" stroke-width="5" fill="none"><path d="M120 560 q60 -40 120 0 t120 0 M700 1300 q50 -30 100 0 t100 0 M160 1250 l40 -70 l40 70 M220 1250 l40 -70 l40 70 M820 700 l40 -70 l40 70 M880 720 l40 -70 l40 70"/></g>
+  <path id="route" d="M180 1340 C 380 1300 260 1080 480 1020 C 700 960 520 760 760 700 C 860 675 880 600 880 560" fill="none" stroke="#e8d2a4" stroke-width="12" stroke-dasharray="26 22" stroke-linecap="round"/>
+  <g transform="translate(880 520)"><path d="M-90 40 L -90 -40 L 0 -110 L 90 -40 L 90 40 Z" fill="#5a3a1a" stroke="#e8d2a4" stroke-width="8"/><rect x="-22" y="-50" width="44" height="90" fill="#ff2e4d" /><rect x="-48" y="-24" width="96" height="40" fill="#ff2e4d"/></g>
+  <circle id="you1" cx="180" cy="1340" r="30" fill="#ff2e4d" stroke="#fff" stroke-width="8"/>
+ </svg>
+ <div class="t" style="top:390px"><div class="tag" style="background:#e8d2a4;color:#2a1a08">ЛЕКАРЬ</div></div>
+ <div id="h2" class="t" style="top:1020px;left:40px;right:auto;width:440px;font-size:96px;color:#ffcf3a;opacity:0">2 ЧАСА</div>
+ <div id="you1t" class="tag" style="position:absolute;left:110px;top:1400px">ТЫ</div>
+</div>
+<!-- S2 адреналин -->
+<div class="sc" id="s2"><div class="L" style="background:radial-gradient(ellipse at 50% 45%,#2c2410,#0a0703 75%)"></div>
+ <svg class="L" viewBox="0 0 1080 1920"><g id="man2"></g>
+  <g id="xin2" opacity="0"><circle cx="430" cy="900" r="150" fill="#06121f" stroke="#7fd8ff" stroke-width="8"/><g id="pool2"></g><path d="M300 908 L 560 892" stroke="url(#blade)" stroke-width="16"/></g></svg>
+ <div class="card" style="left:620px;top:520px;width:400px;border-color:#ffcf3a;text-align:center"><div style="font-size:30px;font-weight:900;color:#ffcf3a">АДРЕНАЛИН</div><div style="height:30px;border-radius:15px;background:#2a2410;overflow:hidden;margin-top:10px"><div id="adrb" style="height:100%;width:0;background:linear-gradient(90deg,#ffcf3a,#ff8a1a)"></div></div>
+  <div style="font-size:30px;font-weight:900;color:#ffb3bd;margin-top:18px">БОЛЬ</div><div id="pain2" style="font-size:72px;font-weight:900">0%</div></div>
+ <div id="int2" class="stamp" style="left:560px;top:1150px;font-size:44px;transform:rotate(-6deg);opacity:0">ВНУТРИ — КРОВЬ</div>
+</div>
+<!-- S3 рука к рукояти / пробка -->
+<div class="sc" id="s3"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#2a0c14,#0a0306 75%)"></div>
+ <svg class="L" viewBox="0 0 1080 1920">
+  <g id="hilt3"><rect x="470" y="500" width="140" height="520" rx="24" fill="#5a3510" stroke="#141826" stroke-width="8"/><path d="M490 560 L590 600 M490 640 L590 680 M490 720 L590 760 M490 800 L590 840 M490 880 L590 920" stroke="#3a2008" stroke-width="10"/>
+   <rect x="330" y="1010" width="420" height="50" rx="14" fill="#c98a2a" stroke="#141826" stroke-width="8"/><path d="M500 1060 L580 1060 L575 1400 L505 1400 Z" fill="url(#blade)" stroke="#141826" stroke-width="6"/>
+   <rect x="40" y="1300" width="1000" height="200" fill="#5a3a26" stroke="#141826" stroke-width="8"/></g>
+  <g id="hand3"><path d="M1100 820 C 980 800 900 790 820 800 C 760 805 720 830 700 860 L 650 850 C 620 845 610 880 640 895 L 700 920 C 740 960 820 980 900 960 L 1100 960 Z" fill="#e6b89a" stroke="#141826" stroke-width="8" stroke-linejoin="round"/>
+   <path d="M700 860 C 660 870 640 900 660 930 M760 830 C 720 850 700 900 730 940" fill="none" stroke="#141826" stroke-width="6"/><rect x="980" y="780" width="140" height="210" fill="#4a3a2a" stroke="#141826" stroke-width="8"/></g>
+  <g id="pX" opacity="0" stroke="#ff2e4d" stroke-width="40" stroke-linecap="round" filter="url(#glowS)"><path d="M380 620 L 720 960 M720 620 L 380 960"/></g>
+  <g id="cork3" opacity="0"><g transform="translate(0 980)"><rect x="40" y="-90" width="1000" height="180" rx="90" fill="#3a0c18" stroke="#ff8a9a" stroke-width="8"/><g id="flow3"></g><g id="spill3"></g>
+   <g id="blade3"><path d="M500 -380 L 580 -380 L 580 60 L 540 120 L 500 60 Z" fill="url(#bladeV)" stroke="#141826" stroke-width="6"/><rect x="450" y="-420" width="180" height="40" rx="10" fill="#c98a2a" stroke="#141826" stroke-width="6"/></g></g></g>
+ </svg>
+ <div id="nel3" class="stamp" style="left:250px;top:1120px;font-size:110px;transform:rotate(-6deg);opacity:0">НЕЛЬЗЯ</div>
+ <div id="prob3" class="t" style="top:440px;opacity:0"><div class="tag">КЛИНОК = ПРОБКА</div></div>
+</div>
+<!-- S4 идёшь, пульс 120 -->
+<div class="sc" id="s4"><div class="L" style="background:linear-gradient(#0c1424,#1c1a14 70%,#2a2010)"></div>
+ <svg class="L" viewBox="0 0 1080 1920"><g id="trees4"></g><rect x="0" y="1270" width="1080" height="400" fill="#3a2c18"/><g id="drops4"></g><g id="man4"></g></svg>
+ <div class="card" style="left:620px;top:420px;width:400px;border-color:#ff2e4d;text-align:center"><svg width="140" height="120" viewBox="-120 -120 240 240"><path id="hrt4" d="M0 100 C -110 40 -110 -50 -55 -60 C -25 -65 -5 -45 0 -25 C 5 -45 25 -65 55 -60 C 110 -50 110 40 0 100 Z" fill="#d0203a" stroke="#ff8a9a" stroke-width="8"/></svg>
+  <div style="font-size:28px;font-weight:800;color:#ffb3bd">ПУЛЬС</div><div id="bpm4" style="font-size:100px;font-weight:900;color:#ff2e4d;line-height:1">80</div></div>
+</div>
+<!-- S5 медицинская справка (доктор) -->
+<div class="sc" id="s5"><div class="L" style="background:radial-gradient(ellipse at 60% 40%,#0e2340,#03070f 75%)"></div>
+ <div class="t" style="top:410px"><div class="tag" style="background:#7dffb2;color:#07050d">🩺 ЧТО С ТЕЛОМ</div></div>
+ <svg class="L" viewBox="0 0 1080 1920"><g transform="translate(760 40) scale(.9)">
+  <g id="skin5"><ellipse cx="0" cy="560" rx="80" ry="94" fill="#e6c9b0"/><path d="M-170 700 C -120 660 120 660 170 700 L 160 1120 L 90 1120 L 70 1440 L 10 1440 L 0 1160 L -10 1440 L -70 1440 L -90 1120 L -160 1120 Z" fill="#e6c9b0"/>
+   <path d="M-170 705 L -260 1060 L -215 1075 L -140 780 Z M170 705 L 260 1060 L 215 1075 L 140 780 Z" fill="#e6c9b0"/></g>
+  <g fill="none" stroke-linecap="round"><path d="M0 650 L0 1120 M0 760 C -40 780 -60 820 -50 860 M0 760 C 40 780 60 820 50 860 M0 560 L0 650" stroke="#ff2e4d" stroke-width="16"/>
+   <path id="vLimb" d="M-40 710 C -120 740 -180 860 -235 1050 M40 710 C 120 740 180 860 235 1050 M-20 1120 C -40 1260 -40 1360 -40 1430 M20 1120 C 40 1260 40 1360 40 1430" stroke="#ff2e4d" stroke-width="12"/></g>
+  <circle cx="0" cy="560" r="46" fill="none" stroke="#7dffb2" stroke-width="8" id="brain5" opacity="0"/>
+  <g id="tingle" opacity="0" stroke="#9fc0ff" stroke-width="6" stroke-linecap="round"><path d="M-280 1080 l-20 20 M-250 1100 l0 30 M-220 1090 l20 22 M280 1080 l20 20 M250 1100 l0 30 M220 1090 l-20 22"/></g></g></svg>
+ <div id="cold5" class="card" style="left:600px;top:1180px;width:420px;text-align:center;border-color:#9fc0ff;opacity:0"><div style="font-size:42px;font-weight:900;color:#9fc0ff">❄ белая и<br>холодная</div></div>
+</div>
+<!-- S6 ручей: пить нельзя -->
+<div class="sc" id="s6"><div class="L" style="background:linear-gradient(#050a18,#0c1a2a 60%,#0a1420)"></div>
+ <svg class="L" viewBox="0 0 1080 1920"><g id="trees6"></g><path d="M0 1150 C 300 1100 700 1220 1080 1150 L 1080 1400 C 700 1460 300 1340 0 1400 Z" fill="#1c4a7a"/><g id="water6"></g>
+  <g id="cup6" transform="translate(540 760)"><path d="M-110 -120 L 110 -120 L 80 140 L -80 140 Z" fill="#8a6a3a" stroke="#141826" stroke-width="8"/><path d="M-100 -80 L 100 -80 L 92 -10 L -92 -10 Z" fill="#3aa6ff"/></g>
+  <g id="x6" opacity="0" stroke="#ff2e4d" stroke-width="36" stroke-linecap="round" filter="url(#glowS)"><path d="M360 560 L 720 940 M720 560 L 360 940"/></g></svg>
+ <div id="zh6" class="card" style="left:60px;top:440px;width:330px;text-align:center;border-color:#7dd3ff;opacity:0"><div style="font-size:44px;font-weight:900;color:#7dd3ff">💧 ЖАЖДА</div></div>
+ <div id="nel6" class="stamp" style="left:180px;top:1010px;font-size:84px;transform:rotate(-6deg);opacity:0">ПИТЬ НЕЛЬЗЯ</div>
+</div>
+<!-- S7 лёг у дороги -->
+<div class="sc" id="s7"><div class="L" style="background:linear-gradient(#060814,#141018 60%,#20180e)"></div>
+ <svg class="L" viewBox="0 0 1080 1920"><rect x="0" y="1060" width="1080" height="600" fill="#2c2214"/><g id="man7"></g>
+  <g id="arr7" opacity="0"><path d="M520 1000 C 420 880 330 860 250 900" fill="none" stroke="#7dffb2" stroke-width="14" stroke-linecap="round"/><path d="M250 900 l 50 -36 M250 900 l 56 20" stroke="#7dffb2" stroke-width="14" stroke-linecap="round"/></g></svg>
+ <div id="leg7" class="card" style="left:300px;top:560px;width:480px;text-align:center;border-color:#7dffb2;opacity:0"><div style="font-size:42px;font-weight:900;color:#7dffb2">лёжа кровь<br>легче идёт к мозгу</div></div>
+ <div id="dav7" class="stamp" style="left:560px;top:1250px;font-size:80px;color:#ffcf3a;border-color:#ffcf3a;opacity:0">ДАВИ!</div>
+</div>
+<!-- S8 −2 литра, туннель -->
+<div class="sc" id="s8"><div class="L" style="background:radial-gradient(ellipse at 50% 40%,#22123d,#07050d 75%)"></div>
+ <div id="bottles" style="position:absolute;left:60px;top:480px;width:960px;display:flex;justify-content:space-between"></div>
+ <div id="lost8" class="t" style="top:920px;font-size:120px;color:#ff2e4d;opacity:0">−2 ЛИТРА</div>
+ <div id="doom8" style="position:absolute;left:40px;right:40px;top:760px;text-align:center;opacity:0"><div class="tag" style="background:#3a0a18;border:3px solid #ff2e4d">МЕДИЦИНСКИЙ СИМПТОМ</div>
+  <div id="doomT" style="font-weight:900;font-size:70px;line-height:1.05;margin-top:18px;color:#ff2e4d">ЧУВСТВО<br>НАДВИГАЮЩЕЙСЯ<br>ГИБЕЛИ</div></div>
+</div>
+<!-- S9 копыта, нашли -->
+<div class="sc" id="s9"><div class="L" style="background:#000"></div>
+ <svg class="L" viewBox="0 0 1080 1920"><g id="torch9" opacity="0"><circle cx="540" cy="820" r="420" fill="#ff9a3a22"/><circle cx="540" cy="820" r="240" fill="#ffb35a33"/></g><g id="riders9"></g></svg>
+ <div id="nash9" class="stamp" style="left:180px;top:1130px;font-size:96px;color:#7dffb2;border-color:#7dffb2;transform:rotate(-5deg);opacity:0">ТЕБЯ НАШЛИ</div>
+ <div id="dead9" class="card" style="left:140px;top:470px;width:800px;text-align:center;border-color:#ff2e4d;opacity:0"><div style="font-size:48px;font-weight:900">вытащил бы меч =<br><span style="color:#ff2e4d;font-size:72px">✝ на дороге</span></div></div>
+</div>
+<!-- S10 Генрих V -->
+<div class="sc" id="s10"><div class="L" style="background:radial-gradient(ellipse at 50% 45%,#4a3418,#140c04 80%)"></div>
+ <div id="nf10" class="t" style="top:400px"><div class="tag" style="background:#e8d2a4;color:#2a1a08">ЭТО НЕ ВЫДУМКА</div></div>
+ <div id="y10" class="t" style="top:500px;font-size:150px;color:#e8d2a4;opacity:0">1403</div>
+ <svg class="L" viewBox="0 0 1080 1920"><g id="head10" transform="translate(470 980)">
+  <path d="M-150 -40 C -150 -220 120 -250 170 -90 C 190 -40 200 -10 230 30 C 240 45 220 55 205 55 C 210 90 200 120 190 140 C 180 190 120 210 60 200 L 60 330 L -170 330 L -150 170 C -190 120 -160 40 -150 -40 Z" fill="#e6c9b0" stroke="#141826" stroke-width="8"/>
+  <path d="M-155 -50 C -170 -200 0 -260 140 -170 C 100 -150 40 -150 10 -140 C -30 -90 -100 -60 -155 -50 Z" fill="#6b3a1a" stroke="#141826" stroke-width="6"/>
+  <circle cx="120" cy="-40" r="10" fill="#141826"/>
+  <g id="crown10" opacity="0"><path d="M-110 -200 L -90 -300 L -40 -230 L 10 -320 L 60 -230 L 110 -300 L 130 -200 Z" fill="#ffcf3a" stroke="#141826" stroke-width="8"/></g>
+  <g id="arrow10"><path d="M100 40 L 520 -80" stroke="#7a5230" stroke-width="16" stroke-linecap="round"/><path d="M480 -92 l 60 -40 M480 -92 l 70 10 M450 -82 l 60 -40 M450 -82 l 70 10" stroke="#e8e0d0" stroke-width="10" stroke-linecap="round"/></g>
+  <g id="xr10" opacity="0"><path d="M100 40 L -50 82" stroke="#7fd8ff" stroke-width="8" stroke-dasharray="14 10"/><path d="M-50 82 L -10 60 L -10 104 Z" fill="#ff2e4d" stroke="#ff8a9a" stroke-width="4"/>
+   <path d="M100 110 L -50 152 M100 98 L100 122 M-50 140 L -50 164" stroke="#ffcf3a" stroke-width="6"/></g>
+  <g id="tong10" opacity="0" transform="translate(300 120)"><path d="M0 0 L 200 -20 M0 0 L 200 30" stroke="#b8c0cc" stroke-width="14" stroke-linecap="round"/><circle cx="20" cy="2" r="12" fill="#b8c0cc"/></g>
+ </g></svg>
+ <div id="cm10" class="t" style="top:1360px;left:120px;right:auto;width:340px;font-size:72px;color:#ffcf3a;opacity:0">15 СМ</div>
+ <div id="sur10" class="stamp" style="left:520px;top:1240px;font-size:76px;color:#7dffb2;border-color:#7dffb2;transform:rotate(-6deg);opacity:0">ВЫЖИЛ</div>
+ <div id="gen10" class="t" style="top:1380px;font-size:60px;color:#ffcf3a;opacity:0">ГЕНРИХ V</div>
+</div>
+<!-- S11 чек-лист + вопрос -->
+<div class="sc" id="s11"><div class="L" style="background:radial-gradient(ellipse at 50% 30%,#0c2a18,#020a05 70%)"></div>
+ <div id="chk" style="position:absolute;left:70px;top:420px;font-weight:900;font-size:60px;line-height:1.5">
+  <div class="ck" id="ck0"><span style="color:#ff2e4d">✕</span> не вытаскивай</div><div class="ck" id="ck1"><span style="color:#7dffb2">✓</span> прижми вокруг раны</div>
+  <div class="ck" id="ck2"><span style="color:#7dffb2">✓</span> ляг</div><div class="ck" id="ck3"><span style="color:#ff2e4d">☎ 112</span></div></div>
+ <div id="q11" class="t" style="top:400px;opacity:0"><div style="font-size:86px;line-height:1.05">А ТЫ БЫ<br><span style="color:#ff2e4d">ВЫТАЩИЛ МЕЧ?</span></div><div style="font-size:40px;margin-top:20px;color:#ffcf3a">👇 пиши в комментах</div></div>
+</div>
+<!-- Доктор -->
+<svg class="L" viewBox="0 0 1080 1920" id="docSvg"><g id="docPos">
+__DOC__
+</g></svg>
+</div>
+<div id="redv"></div><div id="tun" style="opacity:0"></div>
+<div id="hud"><div class="hb" id="hbT"><small>ДО ЛЕКАРЯ</small><b id="tmr">2:00:00</b></div><div class="hb" style="border-color:#ff8a9a"><small>КРОВЬ</small><b id="bld">5,0 л</b></div></div>
+<div id="black"></div>
+<div id="flash"></div>
+<svg id="grainL" viewBox="0 0 1080 1920" style="opacity:.07;mix-blend-mode:overlay"><rect width="1080" height="1920" filter="url(#grain)"/></svg>
+<div id="vig"></div><div id="prog"></div>
+<script>__DOCJS__</script>
+<script>
+const T=__T__, TOT=__TOT__, V=__V__, K=__K__, FPS=30;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), eo=x=>1-Math.pow(1-cl(x),3), eb=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pulse=(t,a,d)=>t>=a&&t<a+d?1:0, lerp=(a,b,x)=>a+(b-a)*x;
+function hash(n){const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)}
+function scenes(t){let i=0;for(let k=0;k<T.length;k++)if(t>=T[k][0]-0.25)i=k;return i}
+const pop=(id,x,extra='')=>{$(id).style.opacity=cl(x);$(id).style.transform=extra+` scale(${eb(x)})`};
+// человечек «ты»: мультяшный, с мечом в животе
+function man(x,y,s,o={}){
+ const ph=o.walk||0, lg=Math.sin(ph)*22, ar=Math.sin(ph)*14, pale=o.pale||0, lie=o.lie||0;
+ const sk=`rgb(${230-50*pale|0},${190-10*pale|0},${160+40*pale|0})`;
+ return `<g transform="translate(${x} ${y}) rotate(${lie}) scale(${s})" stroke="#141826" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M-30 300 L ${-40-lg} 520" stroke="#3a3040" stroke-width="40"/><path d="M30 300 L ${40+lg} 520" stroke="#3a3040" stroke-width="40"/>
+ <path d="M-95 70 C -95 20 95 20 95 70 L 80 320 L -80 320 Z" fill="#6a4a2a"/>
+ <path d="M-90 90 L ${-120+ar} 270" stroke="#6a4a2a" stroke-width="38"/><path d="M90 90 L ${o.hold?40:120-ar} ${o.hold?205:270}" stroke="#6a4a2a" stroke-width="38"/>
+ <circle cx="${o.hold?30:120-ar}" cy="${o.hold?212:282}" r="24" fill="${sk}"/>
+ <path d="M-80 220 L 80 220" stroke="#3a2a14" stroke-width="20"/>
+ <circle cx="0" cy="-40" r="78" fill="${sk}"/><path d="M-78 -50 C -80 -120 60 -140 80 -60 C 40 -90 -20 -95 -78 -50 Z" fill="#2b1d18"/>
+ <circle cx="-26" cy="-38" r="16" fill="#fff"/><circle cx="26" cy="-38" r="16" fill="#fff"/><circle cx="-24" cy="-36" r="7" fill="#141826"/><circle cx="28" cy="-36" r="7" fill="#141826"/>
+ <path d="M-20 10 C -10 ${o.scream?40:4} 10 ${o.scream?40:4} 20 10" fill="${o.scream?'#5a0010':'none'}"/>
+ ${o.sweat?'<path d="M70 -60 c 8 14 8 24 0 28 c -8 -4 -8 -14 0 -28 z" fill="#9fd8ff" stroke-width="4"/>':''}
+ <g transform="translate(0 200)"><path d="M-20 -6 L 220 -18 L 240 0 L 220 18 L -20 6 Z" fill="url(#blade)" stroke-width="5"/><rect x="-40" y="-40" width="20" height="80" rx="5" fill="#c98a2a" stroke-width="5"/><rect x="-120" y="-12" width="82" height="24" rx="8" fill="#5a3510" stroke-width="5"/></g>
+ <circle cx="0" cy="200" r="${26+(o.blood||0)*14}" fill="#c0001e" stroke="none" opacity=".85"/>
+ </g>`}
+function trees(off,col){let s='';for(let k=0;k<9;k++){const x=((k*170-off)%1530+1530)%1530-220, h=300+hash(k)*260;s+=`<path d="M${x} 1290 L ${x+90} ${1290-h} L ${x+180} 1290 Z" fill="${col}"/>`}return s}
+(function(){let b='';for(let k=0;k<5;k++)b+=`<div style="text-align:center"><svg width="170" height="340" viewBox="0 0 170 360"><rect x="55" y="10" width="60" height="50" rx="10" fill="#3a3550" stroke="#c9b6ff" stroke-width="6"/><rect x="15" y="60" width="140" height="290" rx="34" fill="#140c22" stroke="#c9b6ff" stroke-width="7"/><rect id="bl${k}" x="27" y="80" width="116" height="258" rx="24" fill="#d0203a"/></svg><div style="font-size:34px;font-weight:900">1 л</div></div>`;$('bottles').innerHTML=b})();
+// счётчики истории по сценам: [остаток до лекаря в сек, литры крови]
+const TS=[[7200,5.0],[7200,5.0],[7100,4.9],[6960,4.8],[6600,4.5],[5600,4.1],[3600,3.7],[2900,3.4],[2100,3.1],[1980,3.0]];
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+window.seek=function(t){
+ const f=Math.floor(t*FPS), v=V[Math.min(f,V.length-1)]||0;
+ const i=scenes(t), lt=t-T[i][0], d=T[i][1];
+ for(let k=0;k<T.length;k++){const st=k==0?-1:T[k][0]-0.25,en=(k+1<T.length?T[k+1][0]-0.25:TOT+1);$('s'+k).style.opacity=t>=st&&t<en?cl((t-st)/0.2):0}
+ let z=1+0.08*(1-eo((i==0?t+0.3:lt)/0.4)), sx=0, sy=0, shake=0, fl=0, rot=0, gray=0, tunR=0;
+ z+=0.03*cl(lt/d); // медленный наезд в каждой сцене
+ const prog=cl((t-T[2][0])/(T[8][0]+T[8][1]-T[2][0])), bpm=lerp(90,150,prog), per=60/bpm;
+ const hb=Math.pow(Math.max(0,Math.cos(((t%per)/per)*Math.PI*2)),12);
+ $('redv').style.opacity=(i>=2&&i<=8)?(0.12+0.5*prog)*(0.6+0.4*hb):(i==0?0.25*hb:0);
+ // HUD
+ let hudOn=(i>=1&&i<=9)?(i==1?cl((t-K.go+0.1)/0.2):1):0; $('hud').style.opacity=hudOn;
+ if(i>=1&&i<=9){const a=TS[i],b=TS[Math.min(i+1,9)]; let x=cl(lt/d); if(i==9) x=0; const rem=(i==1&&t<K.go)?7200:lerp(a[0],b[0],x)-(i==1?(t-K.go)*20:0);
+  $('tmr').textContent=fmt(rem); $('bld').textContent=lerp(a[1],b[1],x).toFixed(1).replace('.',',')+' л';
+  $('hbT').style.borderColor=i==9&&t>K.nash?'#7dffb2':'#ff2e4d'; $('tmr').style.color=i==9&&t>K.nash?'#7dffb2':(i==8&&hash(f)<0.15?'#ff2e4d':'#fff');
+  $('hud').style.transform=`scale(${1+(i==1?0.25*(1-eo((t-K.go)/0.4)):0)+0.02*hb})`; $('hud').style.transformOrigin='50% 0'}
+ // S0
+ if(i==0){ const sw=eo((t-0.05)/0.3); $('sw0').setAttribute('transform',`translate(${-500*(1-sw)} 0)`); if(pulse(t,0.3,0.35)){shake=0.9} if(pulse(t,0.3,0.06)) fl=0.6;
+  pop('hr0',(t-0.3)/0.15,'rotate(-10deg)'); if(t>1.4) $('hr0').style.opacity=1-cl((t-1.4)/0.3);
+  const c=cl((t-K.cm+0.15)/0.2); $('cm0').setAttribute('opacity',c); pop('cmT',c); $('cmT').style.textShadow=`${(hash(f)*14-7)|0}px 0 #ff2e4d, ${(hash(f+3)*-14+7)|0}px 0 #23e5ff`;
+  const a=cl((t-K.aor+0.1)/0.2); pop('aoT',a); $('aorta').setAttribute('stroke-width',24+a*10*hb); $('aorta').setAttribute('stroke',a>0&&hash(f)<0.3?'#ff8a9a':'#ff2e4d');
+  $('sw0').setAttribute('transform',`translate(${-500*(1-sw)+(t>K.cm?6*Math.sin(t*30)*cl(1-(t-K.cm)/0.5):0)} 0)`); if(pulse(t,K.aor,0.3)) shake=0.6; }
+ // S1
+ if(i==1){ const L=1700, p=eo(lt/1.2); $('route').setAttribute('stroke-dashoffset',0); $('route').style.clipPath=''; $('route').setAttribute('opacity',cl(lt/0.3));
+  pop('h2',(t-K.dva+0.1)/0.25); $('you1').setAttribute('r',30+8*hb); if(pulse(t,K.go,0.3)){shake=0.6} if(pulse(t,K.go,0.05)) fl=0.35; }
+ // S2
+ if(i==2){ $('man2').innerHTML=man(430,700,1.15,{blood:cl(lt/d),sweat:t>K.plo}); $('adrb').style.width=(100*eo((t-K.adr+0.2)/0.8))+'%'; $('pain2').textContent=t>K.adr?'0%':'??';
+  const x=cl((t-K.plo+0.2)/0.3); $('xin2').setAttribute('opacity',x); let p='';for(let k=0;k<7;k++){const r=20+80*cl((t-K.plo)/2)*hash(k+1); p+=`<circle cx="${430+(hash(k)-.5)*120}" cy="${940+(hash(k+5)-.5)*60}" r="${r.toFixed(0)}" fill="#c0001e" opacity=".8"/>`} $('pool2').innerHTML=p;
+  pop('int2',(t-K.plo+0.1)/0.25,'rotate(-6deg)'); }
+ // S3
+ if(i==3){ const reach=eo((t-K.ruka)/1.0), back=eo((t-K.nel)/0.25); $('hand3').setAttribute('transform',`translate(${-260*reach*(1-back)+200*back} 0)`);
+  const nx=cl((t-K.nel+0.05)/0.15); $('pX').setAttribute('opacity',t<K.prob-0.2?nx:0); pop('nel3',t<K.prob-0.2?nx:0,'rotate(-6deg)'); if(pulse(t,K.nel,0.3)) shake=0.8; if(pulse(t,K.nel,0.05)) fl=0.3;
+  const ck=cl((t-K.prob+0.3)/0.2); $('hilt3').setAttribute('opacity',1-ck); $('hand3').setAttribute('opacity',1-ck); $('cork3').setAttribute('opacity',ck); pop('prob3',ck);
+  const out=eo((t-K.vyt)/0.5); $('blade3').setAttribute('transform',`translate(0 ${-out*300})`); $('blade3').setAttribute('opacity',1-cl((t-K.vyt-0.5)/0.4));
+  let fd='';for(let k=0;k<26;k++){const x=60+((t*240+k*40)%960), y=(hash(k)-.5)*110; if(!(Math.abs(x-540)<50&&out<0.3)) fd+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="12" fill="#ff5a6e"/>`} $('flow3').innerHTML=fd;
+  let sp='';if(t>K.vyt+0.1){for(let k=0;k<50;k++){const age=((t-K.vyt)*1.6+hash(k))%1, ang=-Math.PI/2+(hash(k+3)-.5)*1.5, r=age*520; sp+=`<circle cx="${(540+Math.cos(ang)*r*0.8).toFixed(0)}" cy="${(-90+Math.sin(ang)*r).toFixed(0)}" r="${(14*(1-age)+3).toFixed(1)}" fill="#ff2e4d" opacity="${(1-age).toFixed(2)}"/>`}} $('spill3').innerHTML=sp;
+  if(pulse(t,K.hly,0.4)) shake=0.8; }
+ // S4
+ if(i==4){ $('trees4').innerHTML=trees(t*260,'#0a1a14')+trees(t*120+80,'#081210'); const w=t*7;
+  $('man4').innerHTML=man(470,880+Math.abs(Math.sin(w))*-14,1.0,{walk:w,pale:0.2,blood:0.6,hold:true,sweat:true});
+  let dr='';for(let k=0;k<14;k++){const x=470-((t*260+k*70)%1100); dr+=`<ellipse cx="${x.toFixed(0)}" cy="${1300+hash(k)*30}" rx="${10+hash(k+2)*10}" ry="6" fill="#c0001e"/>`} $('drops4').innerHTML=dr;
+  const b=Math.round(lerp(80,120,eo((t-K.idesh)/(K.p120-K.idesh+0.3)))); $('bpm4').textContent=b; $('hrt4').setAttribute('transform',`scale(${1+0.16*hb})`); }
+ // S5
+ if(i==5){ const c=eo((t-K.otk)/1.2); $('vLimb').setAttribute('stroke-width',12-9*c); $('vLimb').setAttribute('opacity',1-0.6*c); $('brain5').setAttribute('opacity',cl((t-K.mozg+0.1)/0.2)*(0.6+0.4*hb));
+  $('tingle').setAttribute('opacity',cl((t-K.nem+0.1)/0.2)*(0.5+0.5*Math.sin(t*20)));
+  const pl=eo((t-K.bel+0.2)/1.0); const sk=`rgb(${230-40*pl|0},${201-5*pl|0},${176+40*pl|0})`; $('skin5').querySelectorAll('*').forEach(e=>e.setAttribute('fill',sk)); pop('cold5',(t-K.bel)/0.3); }
+ // S6
+ if(i==6){ $('trees6').innerHTML=trees(40,'#06101a'); let wv='';for(let k=0;k<12;k++){const x=((t*160+k*110)%1300)-110; wv+=`<path d="M${x} ${1220+hash(k)*120} q 30 -14 60 0 t 60 0" stroke="#7dd3ff" stroke-width="6" fill="none" opacity=".7"/>`} $('water6').innerHTML=wv;
+  pop('zh6',(t-K.zh+0.1)/0.25); const cu=cl((t-K.ruch+0.2)/0.3); $('cup6').setAttribute('transform',`translate(540 ${760+60*(1-eo(cu))}) scale(${cu})`);
+  const x=cl((t-K.nel6+0.05)/0.15); $('x6').setAttribute('opacity',x); pop('nel6',x,'rotate(-6deg)'); if(pulse(t,K.nel6,0.3)) shake=0.7; rot=t>K.zh?0.8*Math.sin(t*2):0; }
+ // S7
+ if(i==7){ const fall=eo((t-K.podk)/0.8), down=eo((t-K.loz+0.4)/0.7); const ang=lerp(fall*8,-90,down);
+  $('man7').innerHTML=man(lerp(540,540,down),lerp(720,980,down),1.0,{pale:0.45,blood:0.8,hold:true,lie:ang,sweat:true}); if(t<K.loz) rot=3*Math.sin(t*3)*fall;
+  pop('leg7',(t-K.leg+0.1)/0.25); $('arr7').setAttribute('opacity',cl((t-K.leg+0.1)/0.25)); pop('dav7',(t-K.ruk7+0.05)/0.2,'rotate(-6deg)'); if(pulse(t,K.ruk7,0.25)) shake=0.4; }
+ // S8
+ if(i==8){ for(let k=0;k<5;k++){const e=(k>=3)?eo((t-K.dvl-(k-3)*0.25)/0.4):0; $('bl'+k).setAttribute('height',258*(1-e)); $('bl'+k).setAttribute('y',80+258*e); const w=$('bl'+k).parentNode.parentNode; w.style.transform=`translateY(${(1-cl((lt-k*0.08)/0.3))*200}px)`; w.style.opacity=cl((lt-k*0.08)/0.3)}
+  pop('lost8',(t-K.dvl)/0.25); const dmx=cl((t-K.gib+0.9)/0.3); $('lost8').style.opacity=cl((t-K.dvl)/0.25)*(1-dmx); $('bottles').style.opacity=1-dmx; gray=cl((t-K.ser)/0.8); tunR=cl((t-K.tun)/1.6)*0.85;
+  const dm=cl((t-K.gib+0.9)/0.3); $('doom8').style.opacity=dm; $('doomT').style.textShadow=`${(hash(f)*16-8)|0}px 0 #ff2e4d, ${(hash(f+3)*-16+8)|0}px 0 #23e5ff`; if(pulse(t,K.gib,0.4)) shake=0.7; }
+ // S9
+ if(i==9){ tunR=lt<0.2?0.9:0; const tor=cl((t-K.kop)/1.0); $('torch9').setAttribute('opacity',tor*(0.8+0.2*hash(f)));
+  let r='';for(let k=0;k<2;k++){const bx=-400+eo((t-K.kop+0.2)/1.4)*(900-k*300), by=820+k*60+Math.abs(Math.sin(t*9+k))*-20;
+   r+=`<g transform="translate(${bx} ${by}) scale(${1.9-k*0.4})" fill="#120806" stroke="#ffb35a" stroke-width="4"><path d="M-160 0 C -150 -60 -60 -80 60 -70 C 100 -110 140 -130 170 -110 L 190 -60 L 150 -50 C 140 -10 120 10 100 20 L 110 160 L 85 160 L 70 40 L -60 40 L -80 160 L -105 160 L -110 30 C -150 20 -165 10 -160 0 Z"/><path d="M-40 -70 C -50 -150 20 -170 30 -100 Z"/><circle cx="-10" cy="-170" r="34"/></g>`}
+  $('riders9').innerHTML=r; pop('nash9',(t-K.nash+0.1)/0.25,'rotate(-5deg)'); if(pulse(t,K.nash,0.05)) fl=0.3;
+  pop('dead9',(t-K.umer+0.6)/0.25); if(pulse(t,K.umer,0.3)) shake=0.6; }
+ // S10
+ if(i==10){ pop('y10',(t-K.y1403+0.1)/0.25); const ar=eo((t-K.lico+0.3)/0.3); $('arrow10').setAttribute('transform',`translate(${(1-ar)*500} ${(1-ar)*-140})`); if(pulse(t,K.lico,0.3)) shake=0.7;
+  const xr=cl((t-K.p15+0.2)/0.3); $('xr10').setAttribute('opacity',xr); pop('cm10',t>K.vyzh-0.3?0:xr); $('arrow10').setAttribute('opacity',1-0.6*xr);
+  const tg=cl((t-K.shch+0.1)/0.3); $('tong10').setAttribute('opacity',tg); $('tong10').setAttribute('transform',`translate(${300-eo((t-K.shch)/1.2)*120} 120)`);
+  if(t>K.vyzh-0.3){$('arrow10').setAttribute('opacity',0);$('xr10').setAttribute('opacity',0.3);$('tong10').setAttribute('opacity',0)}
+  pop('sur10',(t-K.vyzh+0.1)/0.2,'rotate(-6deg)'); const cr=eo((t-K.genr)/0.5); $('crown10').setAttribute('opacity',cr); $('crown10').setAttribute('transform',`translate(0 ${-80*(1-cr)})`); pop('gen10',(t-K.genr)/0.3);
+  $('nf10').style.opacity=cl(lt/0.2); }
+ const R=Math.max(0,1150-1000*Math.min(1,tunR))+(tunR>0?Math.sin(t*9)*12:0);
+ $('tun').style.opacity=tunR>0?1:0; $('tun').style.background=`radial-gradient(circle at 50% 45%, transparent ${R}px, #000 ${R+180}px)`;
+ $('stage').style.filter=gray>0?`grayscale(${gray}) blur(${gray*0.8}px)`:'none';
+ // S11
+ let qx=0; if(i==11){ const ks=[K.nv,K.pr,K.lg,K.s112]; qx=cl((t-K.q+0.6)/0.3); for(let k=0;k<4;k++){const x=cl((t-ks[k]+0.15)/0.25); const e=$('ck'+k); e.style.opacity=x*(1-qx); e.style.transform=`translateX(${(1-eo(x))*-300}px)`}
+  $('q11').style.opacity=qx; $('q11').style.transform=`scale(${eb(qx)*(1+0.04*Math.sin(t*6))})`; }
+ if(shake){sx=(hash(f)-.5)*40*shake;sy=(hash(f+7)-.5)*40*shake}
+ $('stage').style.transform=`translate(${sx}px,${sy}px) scale(${z}) rotate(${rot}deg)`; $('flash').style.opacity=fl;
+ // доктор: только во вставке (S5) и в финале (S11)
+ let show=i==5||i==11, dx=300,dy=760,ds=0.95;
+ if(i==11){dx=540;dy=820;ds=1.0*(0.85+0.15*qx)}
+ const enter=eo(cl((lt+0.2)/0.4));
+ const r=Doctor.update(t,{v:show?v:0,laugh:false,x:dx-(1-enter)*500,y:dy,s:ds,look:undefined,hidden:!show});
+ $('docSvg').style.opacity=show?1:0;
+ $('black').style.opacity=0;
+ $('gturb').setAttribute('seed', f%97); $('prog').style.width=(100*t/TOT)+'%';
+};
+window.seek(0);
+</script></body></html>
