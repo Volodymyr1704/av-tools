@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:.35});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file://'+process.cwd()+'/scene.html');const L=await p.evaluate(()=>SH.map((s,i)=>[s[0],i<SH.length-1?SH[i+1][0]:TOT]));let im=[];
+const fr=process.argv[2]?process.argv[2].split(',').map(Number):L.flatMap(([a,b])=>[a+(b-a)*.8]);
+for(const t of fr){await p.evaluate(t=>seek(t),t);im.push([t,(await p.screenshot({type:'jpeg',quality:80})).toString('base64')])}
+const q=await b.newPage({viewport:{width:2060,height:600}});await q.setContent('<body style="margin:0;font:18px sans-serif;display:flex;flex-wrap:wrap;gap:4px">'+im.map(([t,x])=>`<div style="width:252px"><b>${t.toFixed(1)}</b><br><img width=252 src="data:image/jpeg;base64,${x}"></div>`).join(''));await q.waitForTimeout(300);await q.screenshot({path:process.argv[3]||'snaps.png',fullPage:true});await b.close()})()
