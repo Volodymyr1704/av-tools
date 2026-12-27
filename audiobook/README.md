@@ -33,3 +33,13 @@ Linux/macOS: `.venvs/check/bin/python audiobook_check.py книга.mp3 --full`
 
 ## Проверено
 На Linux без видеокарты, на короткой записи (1–3 минуты). На Windows, на видеокарте и на целой книге пока не запускалось.
+
+## Проверка онлайн, без установки на компьютер
+`online/check.yml` запускает проверку на серверах GitHub. Нужен отдельный **приватный** репозиторий: файл кладётся в `.github/workflows/check.yml`, аудио загружается в релиз `inbox` (до 2 ГБ на файл), после проверки его оттуда удалить.
+```
+gh release create inbox --title inbox --notes ""            # один раз
+gh release upload inbox chapter1.mp3
+gh workflow run check.yml -f file=chapter1.mp3 -f lang=ru
+gh run download <id> -n report
+```
+Называй файлы латиницей без пробелов: GitHub меняет другие символы в именах. Время на серверах GitHub для приватных репозиториев ограничено бесплатным лимитом в месяц.
