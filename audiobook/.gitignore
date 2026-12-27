@@ -1,0 +1,4 @@
+.venvs/
+__pycache__/
+*.report.md
+*.report.json

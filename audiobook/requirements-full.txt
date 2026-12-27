@@ -1,0 +1,6 @@
+-r requirements.txt
+torch
+torchaudio
+audiobox_aesthetics
+panns_inference
+soundfile

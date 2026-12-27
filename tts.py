@@ -82,7 +82,7 @@ def omni():
     os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
     import torch, numpy as np, soundfile as sf, re
     from omnivoice import OmniVoice, VoiceClonePrompt
-    m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
+    g = torch.cuda.is_available(); m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cuda" if g else "cpu", dtype=torch.float16 if g else torch.float32)
     kw = {}
     if a.clone: kw["voice_clone_prompt"] = m.create_voice_clone_prompt(ref_audio=a.clone, ref_text=a.ref_text)
     elif a.design: kw["instruct"] = a.design
