@@ -1,5 +1,6 @@
 """Звук в кадр: sfx_place.py in.mp4 out.mp4 a.mp3@1.25 b.wav@f37:0.6 (сек или кадр, :громкость)"""
 import sys, subprocess, json
+if len(sys.argv) < 4 or sys.argv[1] in ("-h", "--help"): raise SystemExit(__doc__)
 inp, out, cues = sys.argv[1], sys.argv[2], sys.argv[3:]
 fps = eval(json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=r_frame_rate","-of","json",inp]))["streams"][0]["r_frame_rate"])
 has_audio = bool(subprocess.check_output(["ffprobe","-v","error","-select_streams","a","-show_entries","stream=index","-of","csv=p=0",inp]).strip())

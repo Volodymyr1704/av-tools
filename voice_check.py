@@ -1,6 +1,7 @@
 """Замер качества голоса (Praat): чистота HNR, дрожание jitter, неровность shimmer, высота, живость интонации.
 voice_check.py a.wav [b.wav ...]   — больше HNR и меньше jitter/shimmer = чище; интонация 2.5-4 полутона = живой рассказ."""
 import sys, subprocess, numpy as np, parselmouth
+if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): raise SystemExit(__doc__)
 from parselmouth.praat import call
 print(f"{'файл':30} {'HNR дБ':>7} {'jitter%':>8} {'shimmer%':>9} {'F0 Гц':>6} {'интон.':>7}  пол")
 for f in sys.argv[1:]:

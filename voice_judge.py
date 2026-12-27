@@ -3,7 +3,7 @@
 Проверено на 2 голосах с известным мнением пользователя (совпало) и 4 контрольных акцентах (4 из 4). Русского класса нет: низкий us/canada = слышен чужой акцент.
 Это сравнение вариантов между собой, а не замена живому слушателю."""
 import os, subprocess, sys, tempfile
-if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): sys.exit(__doc__)
+if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): print(__doc__); sys.exit(0)
 py = "/opt/av-ears/ears/bin/python"
 if os.environ.get("VJ") != "1":
     if not os.path.exists(py): sys.exit("Нет моделей: запусти install_ears.sh из репозитория av-tools")

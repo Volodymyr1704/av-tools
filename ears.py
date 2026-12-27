@@ -33,6 +33,12 @@ with ThreadPoolExecutor(2) as ex:
     J = ex.submit(sh, f"{H}/voice_judge.py", a.f, *fs); old = sh(f"{H}/voice_check.py", a.f)
     tr, jd = T.result(), J.result()
 words = [(w["s"], w["e"], w["w"].strip()) for w in json.load(open(W))["words"]] if os.path.exists(W) else []
+# распознаватель теряет шёпот рядом с паузами: фразы без слов слушаем ещё раз отдельно
+for i, (b, c) in enumerate(ph):
+    if c - b > .5 and not any(b - .15 <= (w[0] + w[1]) / 2 <= c + .15 for w in words):
+        O = f"{d}/o{i}.json"; sh(f"{H}/transcribe.py", fs[i], "--lang", a.lang, "--model", a.model, "--json", O)
+        if os.path.exists(O): words += [(w["s"] + b - .05, w["e"] + b - .05, w["w"].strip()) for w in json.load(open(O))["words"]]
+words.sort()
 L = jd.splitlines(); full = next((l for l in L[1:] if l.startswith(os.path.basename(a.f)[:27])), ""); pq = {m[1]: float(m[2]) for l in L if (m := re.match(r"(p\d{3})\.wav\s+([\d.]+)", l))}
 l = subprocess.run(["ffmpeg", "-hide_banner", "-i", a.f, "-vn", "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; l = json.loads(l[l.rindex("{"):])
 print(f"ФАЙЛ {os.path.basename(a.f)}  {len(x) / SR:.1f} с  |  {l['input_i']} LUFS, пик {l['input_tp']} dBTP")

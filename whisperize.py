@@ -1,5 +1,6 @@
-# шёпот из обычной речи: LPC-огибающая того же голоса + шумовое возбуждение
+"""whisperize.py in.wav out.wav — шёпот из обычной речи: LPC-огибающая того же голоса + шумовое возбуждение"""
 import sys, numpy as np, soundfile as sf, librosa, scipy.signal as ss
+if len(sys.argv) < 3 or sys.argv[1] in ("-h", "--help"): raise SystemExit(__doc__)
 a,sr=sf.read(sys.argv[1]); a=a if a.ndim==1 else a.mean(1)
 N=int(0.03*sr); H=N//4; win=np.hanning(N); out=np.zeros(len(a)+N); rng=np.random.default_rng(0)
 for i in range(0,len(a)-N,H):

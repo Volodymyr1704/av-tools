@@ -1,6 +1,7 @@
 """Паспорт файла: разрешение, fps, кодеки, длительность, громкость (LUFS). probe.py file [file...] [--json]"""
 import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 import sys, json
+if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): raise SystemExit(__doc__)
 from avlib import probe, loudness
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 for f in args:
