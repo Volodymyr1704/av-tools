@@ -35,11 +35,12 @@ Linux/macOS: `.venvs/check/bin/python audiobook_check.py книга.mp3 --full`
 На Linux без видеокарты, на короткой записи (1–3 минуты). На Windows, на видеокарте и на целой книге пока не запускалось.
 
 ## Проверка онлайн, без установки на компьютер
-`online/check.yml` запускает проверку на серверах GitHub. Нужен отдельный **приватный** репозиторий: файл кладётся в `.github/workflows/check.yml`, аудио загружается в релиз `inbox` (до 2 ГБ на файл), после проверки его оттуда удалить.
+Нужен один файл: `online/online_check.py`. Проверка идёт на серверах GitHub, модели на компьютер не ставятся.
 ```
-gh release create inbox --title inbox --notes ""            # один раз
-gh release upload inbox chapter1.mp3
-gh workflow run check.yml -f file=chapter1.mp3 -f lang=ru
-gh run download <id> -n report
+winget install GitHub.cli            # один раз, маленькая программа
+gh auth login -s workflow            # один раз, вход делает сам пользователь
+python online_check.py chapter1.mp3  # или папка: проверит все новые файлы
 ```
-Называй файлы латиницей без пробелов: GitHub меняет другие символы в именах. Время на серверах GitHub для приватных репозиториев ограничено бесплатным лимитом в месяц.
+Из кода: `from online_check import listen; r = listen("chapter1.mp3")`, дальше `r["verdict"]`, `r["message"]`, `r["problems"]`.
+Скрипт сам создаёт приватный репозиторий `audiobook-check`, отправляет туда аудио, ждёт отчёт и удаляет аудио. Текст главы ищет рядом: `chapter1.txt`.
+Проверено на имитации GitHub, на настоящих серверах ещё не запускалось. Минуты GitHub для приватных репозиториев ограничены месячным лимитом.
