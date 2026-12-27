@@ -1,0 +1,104 @@
+[
+ {
+  "t": "You are standing on a beach.",
+  "sp": 1.0,
+  "st": "N",
+  "gap": 0.3
+ },
+ {
+  "t": "T-shirt. Shorts. Ice cream.",
+  "sp": 1.0,
+  "st": "N",
+  "gap": 0.45
+ },
+ {
+  "t": "Now the sand under your feet starts to rise.",
+  "sp": 0.95,
+  "st": "N",
+  "gap": 0.3
+ },
+ {
+  "t": "One hundred meters, every minute. It never stops. And you can't get off.",
+  "sp": 1.02,
+  "st": "N",
+  "gap": 0.5
+ },
+ {
+  "t": "In fifteen minutes, you'll be bored.",
+  "sp": 1.05,
+  "st": "N",
+  "gap": 0.3
+ },
+ {
+  "t": "In an hour, you'll be stupid.",
+  "sp": 0.95,
+  "st": "N",
+  "gap": 0.6
+ },
+ {
+  "t": "And at one very specific height, the saliva on your tongue will boil.",
+  "sp": 0.88,
+  "st": "W",
+  "gap": 0.7
+ },
+ {
+  "t": "So, how long would you last?",
+  "sp": 0.95,
+  "st": "N",
+  "gap": 0.7
+ },
+ {
+  "t": "Three rules.",
+  "sp": 1.0,
+  "st": "N",
+  "gap": 0.3
+ },
+ {
+  "t": "One. No oxygen tank.",
+  "sp": 1.05,
+  "st": "N",
+  "gap": 0.3
+ },
+ {
+  "t": "Two. No extra clothes.",
+  "sp": 1.05,
+  "st": "N",
+  "gap": 0.45
+ },
+ {
+  "t": "And three, the important one. Whatever happens, do not trust your own brain.",
+  "sp": 0.95,
+  "st": "N",
+  "gap": 0.4
+ },
+ {
+  "t": "You'll see why at five and a half thousand meters.",
+  "sp": 0.95,
+  "st": "N",
+  "gap": 0.7
+ },
+ {
+  "t": "Minute fifteen. Fifteen hundred meters. Nothing happens.",
+  "sp": 1.0,
+  "st": "N",
+  "gap": 0.4
+ },
+ {
+  "t": "This is roughly Denver. The air has lost about a sixth of its pressure. You get tired a little faster, and your bag of chips looks like a pillow.",
+  "sp": 1.05,
+  "st": "N",
+  "gap": 0.4
+ },
+ {
+  "t": "You finish the ice cream. You regret the shorts.",
+  "sp": 0.97,
+  "st": "N",
+  "gap": 0.6
+ },
+ {
+  "t": "The sand does not care.",
+  "sp": 0.88,
+  "st": "N",
+  "gap": 0.3
+ }
+]
