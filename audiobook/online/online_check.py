@@ -5,11 +5,10 @@
           python online_check.py папка      (все ещё не проверенные файлы; текст ищется рядом: глава1.txt)
 Из бота:  from online_check import listen
           r = listen("глава1.mp3");  r["verdict"] -> "хорошо" | "послушать" | "брак";  r["message"] — готовый текст для пользователя;  r["problems"] — список мест
-Сам создаёт ПРИВАТНЫЙ репозиторий audiobook-check, после проверки удаляет оттуда аудио. Отчёт кладёт рядом: <файл>.report.json и .report.md"""
-import argparse, base64, json, os, shutil, subprocess, sys, tempfile, time, urllib.request, uuid
+Работает через ПРИВАТНЫЙ репозиторий audiobook-check, после проверки удаляет оттуда аудио. Отчёт кладёт рядом: <файл>.report.json и .report.md"""
+import argparse, json, os, shutil, subprocess, sys, tempfile, time, uuid
 from pathlib import Path
 REPO, WF = "audiobook-check", ".github/workflows/check.yml"
-URL = "https://raw.githubusercontent.com/Volodymyr1704/av-tools/main/audiobook/online/check.yml"
 EXT = {".mp3", ".m4a", ".m4b", ".wav", ".ogg", ".opus", ".flac", ".aac", ".wma"}
 say = lambda *a: print(*a, file=sys.stderr, flush=True)
 
@@ -23,14 +22,9 @@ def prepare():
     me = gh("api", "user", "-q", ".login", ok=True)
     if not me: raise RuntimeError("Нет входа в GitHub. Выполни: gh auth login -s workflow")
     R = f"{me}/{REPO}"; priv = gh("api", f"repos/{R}", "-q", ".private", ok=True)
-    if priv is None: say("Создаю приватный репозиторий", R); gh("repo", "create", R, "--private", "--add-readme"); time.sleep(3)
-    elif priv != "true": raise RuntimeError(f"Репозиторий {R} публичный, книги увидят все. Сделай его приватным и запусти снова")
-    f = Path(__file__).with_name("check.yml"); want = f.read_bytes() if f.exists() else urllib.request.urlopen(URL, timeout=30).read()
-    want = want.replace(b"\r\n", b"\n"); cur = gh("api", f"repos/{R}/contents/{WF}", ok=True); cur = json.loads(cur) if cur else {}
-    if base64.b64decode(cur.get("content", "")) != want:
-        try: gh("api", "-X", "PUT", f"repos/{R}/contents/{WF}", "-f", "message=check workflow", "-f", "content=" + base64.b64encode(want).decode(), *(["-f", "sha=" + cur["sha"]] if cur else []))
-        except RuntimeError as e: raise RuntimeError(f"Не хватает прав. Выполни: gh auth refresh -s workflow  ({e})")
-        time.sleep(5)
+    if priv is None: raise RuntimeError(f"Нет репозитория {R} или нет доступа к нему")
+    if priv != "true": raise RuntimeError(f"Репозиторий {R} публичный, книги увидят все. Сделай его приватным и запусти снова")
+    if gh("api", f"repos/{R}/contents/{WF}", "--silent", ok=True) is None: raise RuntimeError(f"В {R} нет {WF}: положи туда check.yml, audiobook_check.py и requirements.txt из папки audiobook репозитория av-tools")
     if gh("release", "view", "inbox", "-R", R, ok=True) is None: gh("release", "create", "inbox", "-R", R, "--title", "inbox", "--notes", "Временные файлы для проверки")
     return R
 

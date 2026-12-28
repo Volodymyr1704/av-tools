@@ -14,20 +14,20 @@ jobs:
     timeout-minutes: 350
     env: { FILE: "${{ inputs.file }}", TEXT: "${{ inputs.text }}", LANG_: "${{ inputs.lang }}", GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: whisper-small }
       - run: |
-          git clone -q --depth 1 https://github.com/Volodymyr1704/av-tools tools
-          pip install -q -r tools/audiobook/requirements.txt
+          pip install -q -r requirements.txt
           mkdir in out
           gh release download inbox -D in -p "$FILE"
           if [ -n "$TEXT" ]; then gh release download inbox -D in -p "$TEXT"; fi
       - run: |
           A=("in/$FILE" --lang "$LANG_" --out out)
           if [ -n "$TEXT" ]; then A+=(--text "in/$TEXT"); fi
-          code=0; python tools/audiobook/audiobook_check.py "${A[@]}" || code=$?
+          code=0; python audiobook_check.py "${A[@]}" || code=$?
           cat out/*.report.md >> "$GITHUB_STEP_SUMMARY"
           [ "$code" -lt 3 ]     # 1 и 2 — это найденный брак, а не поломка проверки
       - uses: actions/upload-artifact@v4
